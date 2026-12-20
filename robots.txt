@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etchd-mirrors.netlify.app/sitemap.xml
