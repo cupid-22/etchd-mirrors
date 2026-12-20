@@ -1205,6 +1205,42 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .suggest-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .suggest-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+    .suggest-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .suggest-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .suggest-hint button {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
     /* =====================================================
        RESPONSIVE
        ===================================================== */
@@ -1227,11 +1263,58 @@
     @media (max-width: 780px) {
       .mirrors-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
     }
-    @media (max-width: 560px) {
-      .container { width: calc(100% - 22px); }
-      .brand-city { display: none; }
-      .steps-row, .footer-grid, .form-row, .modal-actions { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      html, body { overflow-x: clip; }
+      .container { width: calc(100% - 20px); }
+      .header-inner { height: 56px; gap: 8px; }
+      .brand { font-size: 19px; gap: 6px; white-space: nowrap; }
+      .brand-mark { width: 18px; height: 22px; }
+      .hdr-right { gap: 6px; }
+      /* Compact color-dot theme toggle on narrow 9:16 mobile screens */
+      .theme-toggle { padding: 3px; gap: 3px; }
+      .theme-btn { padding: 5px; font-size: 0; gap: 0; width: 24px; height: 24px; justify-content: center; }
+      .theme-btn .dot { width: 12px; height: 12px; }
+      .icon-btn { width: 32px; height: 32px; }
+      .btn-primary { padding: 8px 12px; font-size: 12px; }
+
+      .hero { padding: 18px 0 12px; gap: 10px; }
+      .hero-title { font-size: 28px; }
+      .hero-urgency { font-size: 11px; padding: 5px 10px; }
+
+      .icon-toolbar { padding: 8px 10px; gap: 8px; justify-content: center; margin-bottom: 12px; }
+      .toolbar-left { justify-content: center; }
+      .toolbar-preview { width: 100%; justify-content: space-between; font-size: 11.5px; }
       .tool-lbl { display: none; }
+
+      .venue-rail { padding: 5px; gap: 4px; border-radius: 14px; }
+      .venue-rail .tool-lbl { display: none; }
+      .venue-rail .vec-btn { padding: 6px 9px; font-size: 11px; }
+
+      .mirror-card { padding: 12px 12px 14px; border-radius: 18px; }
+      .card-title { font-size: 22px; }
+      .card-price { font-size: 13px; }
+      .view-pill button { padding: 4px 8px; font-size: 10.5px; }
+
+      /* Proportional 9:16 mobile scene height & scaled fixed mirror rig (ZERO clipping!) */
+      .venue-scene { aspect-ratio: 4 / 4.85; }
+      .mirror-rig { bottom: 10%; }
+      .venue-scene[data-venue="gate"] .mirror-rig {
+        transform: translateX(-82%) translateY(-4%) scale(0.56);
+      }
+      .venue-scene[data-venue="stage"] .mirror-rig {
+        transform: translateX(-14%) translateY(-8%) scale(0.55);
+      }
+      .venue-scene[data-venue="lawn"] .mirror-rig {
+        transform: translateX(-76%) translateY(-2%) scale(0.56);
+      }
+      .venue-scene[data-venue="evening"] .mirror-rig {
+        transform: translateX(-50%) translateY(-3%) scale(0.58);
+      }
+      .venue-scene.is-closeup .mirror-rig {
+        transform: translateX(-50%) translateY(-1%) scale(0.76);
+      }
+
+      .steps-row, .footer-grid, .form-row, .modal-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1878,9 +1961,15 @@
           </div>
         </div>
 
+        <div class="suggest-hint" id="eventSuggestBox">
+          <span id="eventSuggestText">Suggested for Wedding: Hall Gate + White Hydrangea</span>
+          <button type="button" id="applyEventSuggest">Apply look</button>
+        </div>
+
         <div class="field">
-          <label for="cExtra">Additional Text / Hashtag</label>
+          <label for="cExtra">Additional Text / Hashtag <span style="font-weight:400;text-transform:none;letter-spacing:0;">(auto-suggested)</span></label>
           <input id="cExtra" type="text" maxlength="46" placeholder="#UmangiWedsRohan" />
+          <div class="suggest-row" id="hashtagChips" aria-label="Suggested hashtags"></div>
         </div>
 
         <div class="form-row">
@@ -2279,8 +2368,75 @@
       });
     });
 
+    const EVENT_PRESETS = {
+      Wedding: { venue: "gate", flower: "hydrangea", frame: "ornate", art: "temple", label: "Hall Gate + Hydrangea + Ornate" },
+      "Haldi / Mehendi": { venue: "lawn", flower: "marigold", frame: "minimal", art: "lotus", label: "Outdoor Lawn + Marigold" },
+      Sangeet: { venue: "evening", flower: "hydrangea", frame: "ornate", art: "lotus", label: "Reception Night + Ornate" },
+      Engagement: { venue: "stage", flower: "hydrangea", frame: "minimal", art: "lotus", label: "Center Stage + Hydrangea" },
+      Reception: { venue: "stage", flower: "hydrangea", frame: "ornate", art: "lotus", label: "Center Stage + Ornate" },
+      Birthday: { venue: "evening", flower: "none", frame: "minimal", art: "lotus", label: "Night + Clean Frame" }
+    };
+
+    function cleanToken(str) {
+      return (str || "").replace(/[^a-zA-Z0-9]/g, "");
+    }
+
+    function parseNames(raw) {
+      const parts = (raw || "").split(/\s*(?:&|\+|and|weds|,)\s*/i).map(cleanToken).filter(Boolean);
+      const a = parts[0] || "Bride";
+      const b = parts[1] || "";
+      return { a, b, initials: (a[0] || "") + (b[0] || "") };
+    }
+
+    function getHashtagSuggestions(rawNames, eventType) {
+      const { a, b, initials } = parseNames(rawNames);
+      if (!b) {
+        if (eventType === "Birthday") return [`#HappyBirthday${a}`, `#Celebrating${a}`, `#${a}Day`];
+        return [`#Celebrating${a}`, `#${a}Moments`, `#Team${a}`];
+      }
+      if (eventType === "Haldi / Mehendi") return [`#${a}${b}Haldi`, `#HaldiWith${initials}`, `#${a}Mehendi`];
+      if (eventType === "Sangeet") return [`#${a}${b}Sangeet`, `#SangeetNight${initials}`, `#DanceWith${initials}`];
+      if (eventType === "Engagement") return [`#${a}${b}Engaged`, `#${a}KiRoka`, `#${initials}Forever`];
+      if (eventType === "Reception") return [`#${a}${b}Reception`, `#CheersTo${initials}`, `#Forever${a}${b}`];
+      if (eventType === "Birthday") return [`#Celebrating${a}`, `#${a}And${b}`, `#CheersTo${a}`];
+      return [`#${a}Weds${b}`, `#${a}And${b}`, `#${initials}Forever`];
+    }
+
+    let extraEditedByUser = false;
+
+    function renderFormSuggestions() {
+      const ev = document.getElementById("cEvent").value;
+      const nm = document.getElementById("cNames").value;
+      const preset = EVENT_PRESETS[ev] || EVENT_PRESETS.Wedding;
+      document.getElementById("eventSuggestText").textContent = `Suggested for ${ev}: ${preset.label}`;
+
+      const chips = getHashtagSuggestions(nm, ev);
+      const row = document.getElementById("hashtagChips");
+      row.innerHTML = chips.map(tag => `<button type="button" class="suggest-chip" data-pick-tag="${tag}">${tag}</button>`).join("");
+      row.querySelectorAll("[data-pick-tag]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("cExtra").value = btn.dataset.pickTag;
+          extraEditedByUser = true;
+          syncModalState();
+        });
+      });
+    }
+
+    function syncModalState() {
+      state.eventType = document.getElementById("cEvent").value;
+      state.names = document.getElementById("cNames").value || "Your Names";
+      state.date = document.getElementById("cDate").value;
+      state.extra = document.getElementById("cExtra").value;
+      state.venue = document.getElementById("cVenue").value;
+      state.shape = document.getElementById("cShape").value;
+      state.flower = document.getElementById("cFlower").value;
+      state.place = document.getElementById("cPlace").value;
+      document.getElementById("customWaSend").href = buildWaUrl("floral");
+    }
+
     const modal = document.getElementById("customModal");
     function openModal() {
+      extraEditedByUser = false;
       document.getElementById("cEvent").value = state.eventType;
       document.getElementById("cNames").value = state.names;
       document.getElementById("cDate").value = state.date;
@@ -2289,6 +2445,7 @@
       document.getElementById("cShape").value = state.shape;
       document.getElementById("cFlower").value = state.flower;
       document.getElementById("cPlace").value = state.place;
+      renderFormSuggestions();
       document.getElementById("customWaSend").href = buildWaUrl("floral");
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -2303,17 +2460,39 @@
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-    document.getElementById("customForm").addEventListener("input", () => {
-      state.eventType = document.getElementById("cEvent").value;
-      state.names = document.getElementById("cNames").value || "Your Names";
-      state.date = document.getElementById("cDate").value;
-      state.extra = document.getElementById("cExtra").value;
-      state.venue = document.getElementById("cVenue").value;
-      state.shape = document.getElementById("cShape").value;
-      state.flower = document.getElementById("cFlower").value;
-      state.place = document.getElementById("cPlace").value;
-      document.getElementById("customWaSend").href = buildWaUrl("floral");
+    document.getElementById("cExtra").addEventListener("input", () => {
+      extraEditedByUser = true;
     });
+
+    document.getElementById("cNames").addEventListener("input", () => {
+      if (!extraEditedByUser) {
+        const autoTags = getHashtagSuggestions(document.getElementById("cNames").value, document.getElementById("cEvent").value);
+        document.getElementById("cExtra").value = autoTags[0] || "";
+      }
+      renderFormSuggestions();
+    });
+
+    document.getElementById("cEvent").addEventListener("change", () => {
+      if (!extraEditedByUser) {
+        const autoTags = getHashtagSuggestions(document.getElementById("cNames").value, document.getElementById("cEvent").value);
+        document.getElementById("cExtra").value = autoTags[0] || "";
+      }
+      renderFormSuggestions();
+    });
+
+    document.getElementById("applyEventSuggest").addEventListener("click", () => {
+      const ev = document.getElementById("cEvent").value;
+      const preset = EVENT_PRESETS[ev];
+      if (!preset) return;
+      document.getElementById("cVenue").value = preset.venue;
+      document.getElementById("cFlower").value = preset.flower;
+      state.frame = preset.frame;
+      state.art = preset.art;
+      syncModalState();
+      showToast(`Applied ${ev} look`);
+    });
+
+    document.getElementById("customForm").addEventListener("input", syncModalState);
 
     document.getElementById("customForm").addEventListener("submit", e => {
       e.preventDefault();
