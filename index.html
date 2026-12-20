@@ -29,9 +29,38 @@
     "image": "https://etchd-mirrors.netlify.app/assets/painted-02.webp",
     "telephone": "+918200575003",
     "email": "gaurav.mishra.cx@gmail.com",
-    "areaServed": {
-      "@type": "State",
-      "name": "Gujarat"
+    "areaServed": [
+      { "@type": "City", "name": "Ahmedabad" },
+      { "@type": "City", "name": "Gandhinagar" },
+      { "@type": "City", "name": "Vadodara" },
+      { "@type": "City", "name": "Surat" },
+      { "@type": "City", "name": "Rajkot" },
+      { "@type": "State", "name": "Gujarat" }
+    ],
+    "priceRange": "₹7,999–₹9,999",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Custom Welcome Mirrors",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Floral & Vinyl Wedding Welcome Mirror"
+          },
+          "price": "7999",
+          "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Artisanal Hand-Painted Wedding Welcome Mirror"
+          },
+          "price": "9999",
+          "priceCurrency": "INR"
+        }
+      ]
     },
     "address": {
       "@type": "PostalAddress",
@@ -43,6 +72,38 @@
     },
     "openingHours": "Mo-Su 10:00-20:00",
     "sameAs": ["https://www.instagram.com/etchd.mirrors/"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does etchd mirrors deliver welcome mirrors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local Gujarat orders only, crafted and dispatched from Ahmedabad including Gandhinagar, Vadodara, Surat, and Rajkot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can welcome mirrors include Hindi or Gujarati text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — English, Hindi, Gujarati, and custom couple motifs are supported."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I book an etchd mirrors wedding welcome mirror?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Message on WhatsApp (+91 82005 75003) with your event date and pay a 10% additional booking deposit to reserve your slot."
+        }
+      }
+    ]
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Crect x='3' y='2' width='26' height='32' rx='13' ry='13' fill='%23241114' stroke='%23D4881C' stroke-width='2.4'/%3E%3Cpath d='M9 22L20 9' stroke='%23FFF7EC' stroke-width='1.8' stroke-linecap='round' opacity='0.7'/%3E%3Cpath d='M14 25L23 15' stroke='%23F4DFA8' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E" />
@@ -1380,6 +1441,48 @@
       white-space: nowrap;
     }
 
+    /* Compact SEO Occasions Strip */
+    .occasions-band {
+      padding: 34px 0 38px;
+      border-top: 1px solid var(--border);
+    }
+    .occ-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .occ-head h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 600;
+    }
+    .occ-head p { font-size: 12.5px; color: var(--muted); }
+    .occ-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .occ-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .occ-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .occ-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .occ-body { padding: 12px 14px; }
+    .occ-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .occ-body p { font-size: 12px; color: var(--muted); }
+
     /* =====================================================
        RESPONSIVE
        ===================================================== */
@@ -1401,6 +1504,7 @@
     }
     @media (max-width: 780px) {
       .mirrors-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+      .occ-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
     }
     @media (max-width: 600px) {
       html, body { overflow-x: clip; }
@@ -2029,6 +2133,38 @@
             <summary>How to confirm early?</summary>
             <p>Message on WhatsApp with your date and pay a 10% additional booking deposit.</p>
           </details>
+        </div>
+      </div>
+    </section>
+    <!-- ================= OCCASIONS GALLERY (LOCAL GUJARAT SEO) ================= -->
+    <section class="occasions-band reveal" id="occasions">
+      <div class="container">
+        <div class="occ-head">
+          <h2>Mirrors for every celebration in Gujarat</h2>
+          <p>Tap any event to load its look in the preview above</p>
+        </div>
+        <div class="occ-grid">
+          <button type="button" class="occ-card" data-load-occasion="Wedding">
+            <img src="assets/painted-04.webp" alt="Hand-painted wedding welcome mirror with temple gopuram, peacock and jasmine garlands in Ahmedabad" loading="lazy" />
+            <div class="occ-body">
+              <h3>Wedding Entrance Mirrors</h3>
+              <p>Hand-painted temple &amp; lotus welcome boards for Ahmedabad banquet gates.</p>
+            </div>
+          </button>
+          <button type="button" class="occ-card" data-load-occasion="Haldi / Mehendi">
+            <img src="assets/floral-01.webp" alt="Floral and vinyl welcome mirror with white hydrangeas for Haldi and Mehendi in Gujarat" loading="lazy" />
+            <div class="occ-body">
+              <h3>Haldi &amp; Mehendi Mirrors</h3>
+              <p>Fresh marigold &amp; white floral beds tailored for outdoor lawns &amp; courtyards.</p>
+            </div>
+          </button>
+          <button type="button" class="occ-card" data-load-occasion="Sangeet">
+            <img src="assets/painted-03.webp" alt="Ornate bronze hand-painted Sangeet Night welcome mirror in Gujarat" loading="lazy" />
+            <div class="occ-body">
+              <h3>Sangeet &amp; Engagement</h3>
+              <p>Ornate brass frames &amp; custom couple hashtags styled for evening receptions.</p>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -2746,6 +2882,22 @@
         scheduleSettle(id, 2600);
       });
       showToast("Preview updated — share link ready!");
+    });
+
+    document.querySelectorAll("[data-load-occasion]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ev = btn.dataset.loadOccasion;
+        const preset = EVENT_PRESETS[ev];
+        if (!preset) return;
+        state.eventType = ev;
+        state.venue = preset.venue;
+        state.flower = preset.flower;
+        state.frame = preset.frame;
+        state.art = preset.art;
+        syncAll();
+        document.getElementById("mirrors").scrollIntoView({ behavior: "smooth" });
+        showToast(`Loaded ${ev} look`);
+      });
     });
 
     const io = new IntersectionObserver(entries => {
