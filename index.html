@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="utsav">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>etchd mirrors — Custom Event &amp; Wedding Mirrors · Ahmedabad</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Crect x='3' y='2' width='26' height='32' rx='13' ry='13' fill='%23241114' stroke='%23D4881C' stroke-width='2.4'/%3E%3Cpath d='M9 22L20 9' stroke='%23FFF7EC' stroke-width='1.8' stroke-linecap='round' opacity='0.7'/%3E%3Cpath d='M14 25L23 15' stroke='%23F4DFA8' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       2 THEMES ONLY: UTSAV & SILVER
+       ===================================================== */
+    :root,
+    [data-theme="utsav"] {
+      --bg: #FFF7EC;
+      --bg-alt: #F6E6CE;
+      --surface: #FFFDF9;
+      --ink: #2A1618;
+      --muted: #6C4D4B;
+      --accent: #A61C3C;
+      --accent-2: #D4881C;
+      --accent-ink: #FFFBF4;
+      --accent-soft: rgba(166, 28, 60, 0.10);
+      --border: rgba(42, 22, 24, 0.13);
+      --hdr-bg: rgba(255, 247, 236, 0.94);
+      --wa: #1A7F49;
+      --card-shadow: 0 18px 40px -24px rgba(72, 24, 22, 0.22);
+      --footer-bg: #241114;
+      --footer-ink: #FAF0E2;
+      --footer-muted: #CBB3AA;
+      --ribbon: linear-gradient(90deg, #A61C3C, #D4881C, #115E59, #D4881C, #A61C3C);
+      --metal-hi: #F4DFA8;
+      --metal-mid: #B68A41;
+      --metal-dark: #5A3E14;
+      --metal-stroke: #8C6526;
+    }
+
+    [data-theme="silver"] {
+      --bg: #0F1218;
+      --bg-alt: #151A23;
+      --surface: #1A202B;
+      --ink: #F2EEE6;
+      --muted: #9AA5B6;
+      --accent: #C7D4E5;
+      --accent-2: #C8AE78;
+      --accent-ink: #0F1218;
+      --accent-soft: rgba(199, 212, 229, 0.13);
+      --border: rgba(242, 238, 230, 0.14);
+      --hdr-bg: rgba(15, 18, 24, 0.94);
+      --wa: #26A35E;
+      --card-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.65);
+      --footer-bg: #090C11;
+      --footer-ink: #F2EEE6;
+      --footer-muted: #8E9AAF;
+      --ribbon: linear-gradient(90deg, #3D4A5E, #C7D4E5, #C8AE78, #3D4A5E);
+      --metal-hi: #EDF2F8;
+      --metal-mid: #96A3B5;
+      --metal-dark: #3B4452;
+      --metal-stroke: #667385;
+    }
+
+    /* =====================================================
+       RESET & BASE
+       ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    .top-ribbon { height: 3px; background: var(--ribbon); }
+
+    /* =====================================================
+       HEADER
+       ===================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--hdr-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-wrap { display: flex; align-items: baseline; }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 26px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-text span {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--accent); }
+
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+
+    .theme-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      gap: 2px;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .theme-btn .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .theme-btn.active { background: var(--ink); color: var(--bg); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-ink);
+      transition: transform 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--wa);
+      color: #FFFFFF;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-wa:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* =====================================================
+       CLEAN HERO + UNIFIED CUSTOMIZATION HEADER BAR
+       ===================================================== */
+    .hero {
+      padding: 28px 0 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 3.6vw, 42px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+
+    .icon-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    .hero-urgency {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(166, 28, 60, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .card-price-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .toolbar-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.2s ease;
+    }
+    .toolbar-preview:hover { border-color: var(--accent); }
+    .toolbar-preview svg { width: 13px; height: 13px; color: var(--accent); flex-shrink: 0; }
+    .tool-cluster { display: flex; align-items: center; gap: 4px; }
+    .tool-sep { width: 1px; height: 18px; background: var(--border); margin: 0 5px; }
+    .tool-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 4px 0 6px;
+    }
+
+    .vec-btn {
+      position: relative;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .vec-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .vec-btn:hover { color: var(--ink); background: var(--bg-alt); }
+    .vec-btn.active { background: var(--ink); color: var(--bg); }
+    .vec-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .vec-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 30;
+    }
+    .vec-btn[data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .f-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      display: block;
+    }
+
+    /* =====================================================
+       SIDE VENUE RAIL + TWO MIRRORS
+       ===================================================== */
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding-bottom: 42px;
+    }
+    .venue-rail {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--card-shadow);
+    }
+    .venue-rail .tool-lbl { margin: 2px 0 4px; font-size: 9px; }
+    .venue-rail .vec-btn {
+      width: 100%;
+      height: auto;
+      padding: 8px 4px;
+      border-radius: 12px;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10px;
+    }
+    .venue-rail .vec-btn[data-tip]::after {
+      left: calc(100% + 10px);
+      bottom: 50%;
+      transform: translateY(50%) translateX(-4px);
+    }
+    .venue-rail .vec-btn[data-tip]:hover::after { transform: translateY(50%) translateX(0); }
+
+    .mirrors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .mirror-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 16px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title-row { display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; min-width: 0; }
+    .card-price-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      width: 100%;
+      margin-top: -2px;
+    }
+    .card-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .card-price { font-size: 14px; font-weight: 700; color: var(--accent); }
+
+    .view-pill {
+      display: inline-flex;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+    }
+    .view-pill button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .view-pill button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* =====================================================
+       REALISTIC VENUE SCENE & TRUE-OPTICS MIRROR RIG
+       - Background = behind the mirror
+       - Reflection = OPPOSITE side of the room (NOT same photo!)
+       - Pure transform: scale() so text & flowers NEVER rearrange!
+       ===================================================== */
+    .venue-scene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1A1412;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .venue-scene.is-closeup { cursor: zoom-out; }
+
+    .venue-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.35s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .venue-scene.is-closeup .venue-bg {
+      transform: scale(1.1);
+      filter: blur(3px) brightness(0.74);
+    }
+
+    .venue-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14,10,8,0.08) 0%, transparent 52%, rgba(12,8,6,0.34) 100%);
+    }
+
+    .scene-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .scene-badge {
+      background: rgba(18, 12, 10, 0.66);
+      backdrop-filter: blur(6px);
+      color: #FFF8EE;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .scene-zoom-btn {
+      pointer-events: auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(18, 12, 10, 0.66);
+      backdrop-filter: blur(6px);
+      color: #FFF8EE;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-zoom-btn:hover { background: rgba(18, 12, 10, 0.9); }
+
+    /* Compact placement icons docked neatly at bottom-right away from left flowers */
+    .scene-overlay-bar {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(18, 12, 10, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .scene-overlay-bar .vec-btn {
+      height: 24px;
+      min-width: 24px;
+      padding: 0 6px;
+      color: rgba(255, 248, 238, 0.85);
+    }
+    .scene-overlay-bar .vec-btn:hover { background: rgba(255,255,255,0.16); color: #FFF; }
+    .scene-overlay-bar .vec-btn.active { background: #FFF7EC; color: #241114; }
+    .scene-overlay-bar .vec-btn[data-tip]::after {
+      left: auto;
+      right: 0;
+      transform: translateY(3px);
+    }
+    .scene-overlay-bar .vec-btn[data-tip]:hover::after { transform: translateY(0); }
+
+    /* Fixed-size mirror assembly — scaled uniformly via transform: scale() ONLY! */
+    .mirror-rig {
+      position: absolute;
+      z-index: 5;
+      width: 210px; /* Fixed design pixel box — never reflows text on zoom! */
+      left: 50%;
+      bottom: 11%;
+      transform-origin: center bottom;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+      will-change: transform;
+    }
+
+    /* Physically grounded placement per venue (mirror sits BESIDE door, on stage floor, by lawn walkway) */
+    .venue-scene[data-venue="gate"] .mirror-rig {
+      transform: translateX(-114%) translateY(-4%) scale(0.76);
+      filter: drop-shadow(8px 14px 18px rgba(24, 14, 8, 0.38));
+    }
+    .venue-scene[data-venue="stage"] .mirror-rig {
+      transform: translateX(6%) translateY(-10%) scale(0.72);
+      filter: drop-shadow(-4px 12px 16px rgba(26, 16, 12, 0.34));
+    }
+    .venue-scene[data-venue="lawn"] .mirror-rig {
+      transform: translateX(-96%) translateY(0%) scale(0.72);
+      filter: brightness(0.92) drop-shadow(6px 14px 18px rgba(4, 6, 6, 0.58));
+    }
+    .venue-scene[data-venue="evening"] .mirror-rig {
+      transform: translateX(-50%) translateY(-2%) scale(0.80);
+      filter: brightness(0.96) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Close-up zoom — centered cleanly with breathing room above & below */
+    .venue-scene.is-closeup .mirror-rig {
+      transform: translateX(-50%) translateY(1%) scale(1.10);
+      filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.54));
+    }
+
+    /* Full structural assembly: real A-frame brushed-metal easel behind slim mirror */
+    .stand-assembly {
+      position: relative;
+      width: 210px;
+      height: 368px; /* Fixed coordinate space: 0..336 mirror + 32 floor/easel feet */
+    }
+
+    /* Real floor contact shadow directly under base & easel feet */
+    .floor-contact {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(14, 8, 6, 0.56) 0%, rgba(14, 8, 6, 0.18) 48%, transparent 74%);
+      filter: blur(4px);
+      z-index: 0;
+    }
+    .floor-sheen {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: -14px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 240, 210, 0.22) 0%, transparent 85%);
+      filter: blur(5px);
+      opacity: 0;
+      z-index: 0;
+    }
+    .venue-scene[data-venue="gate"] .floor-sheen,
+    .venue-scene[data-venue="stage"] .floor-sheen { opacity: 1; }
+
+    /* Real brushed-metal A-frame easel SVG running continuously behind mirror shoulders to floor */
+    .easel-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* SLIM, REALISTIC FULL-LENGTH MIRROR FRAME (Real extruded metal bezel + dark rabbet gasket) */
+    .mirror-frame {
+      position: absolute;
+      z-index: 3;
+      top: 10px;
+      left: 16px;
+      width: 178px;
+      height: 326px; /* Slim real proportion (~1 : 1.83 — like a 2.5ft × 4.6ft welcome mirror!) */
+      padding: 4px;
+      background: linear-gradient(
+        132deg,
+        var(--metal-hi) 0%,
+        var(--metal-mid) 24%,
+        var(--metal-hi) 46%,
+        var(--metal-dark) 74%,
+        var(--metal-mid) 100%
+      );
+      box-shadow:
+        0 0 0 0.75px var(--metal-stroke),
+        0 12px 24px -8px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.8),
+        inset 0 -1px 1.5px rgba(0, 0, 0, 0.45);
+      transition: border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mirror-frame[data-shape="arch"] { border-radius: 999px 999px 5px 5px; }
+    .mirror-frame[data-shape="rect"] { border-radius: 4px; }
+    .mirror-frame[data-shape="oval"] { border-radius: 999px; }
+
+    /* =====================================================
+       ORNATE CARVED FRAME (Inspired by Peacock Courtyard mirror)
+       Sculpted beaded gold molding + carved crest crown at top!
+       ===================================================== */
+    .mirror-frame[data-frame="ornate"] {
+      padding: 7px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--metal-dark) 0px,
+          var(--metal-hi) 2px,
+          var(--metal-mid) 4px,
+          var(--metal-dark) 6px
+        );
+      box-shadow:
+        0 0 0 1px var(--metal-stroke),
+        0 0 0 2.5px var(--metal-dark),
+        0 0 0 3.5px var(--metal-hi),
+        0 14px 28px -8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 0 0 1.5px var(--metal-dark);
+    }
+
+    .ornate-crest {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 36px;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+    }
+    .stand-assembly[data-frame="ornate"] .ornate-crest {
+      opacity: 1;
+    }
+    .stand-assembly[data-frame="ornate"][data-shape="rect"] .ornate-crest {
+      top: -15px;
+      width: 96px;
+    }
+    .stand-assembly[data-frame="ornate"][data-shape="oval"] .ornate-crest {
+      top: -11px;
+      width: 92px;
+    }
+
+    /* Corner flourishes visible on Ornate Rectangle */
+    .ornate-corners {
+      position: absolute;
+      inset: 6px 12px 28px 12px;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .stand-assembly[data-frame="ornate"][data-shape="rect"] .ornate-corners {
+      opacity: 1;
+    }
+
+    /* Temple & Garlands bespoke hand-painted SVG layer */
+    .temple-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .glass-text.painted.temple-mode {
+      padding-top: 0;
+      padding-bottom: 36px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Recessed silicone gasket seam + chamfered glass inside the real metal frame */
+    .mirror-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      background: #232826;
+      box-shadow:
+        0 0 0 1px rgba(18, 12, 8, 0.78),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+        inset 0 8px 18px rgba(0, 0, 0, 0.26);
+    }
+
+    /* OPPOSITE-SIDE REAL ROOM REFLECTION (moves subtly with cursor parallax!) */
+    .mirror-refl {
+      position: absolute;
+      inset: -12px;
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(1.06);
+      filter: brightness(0.84) contrast(1.06) saturate(0.88);
+      transition: background-image 0.35s ease, transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    /* Authentic slight silvered-mirror green/cool cast + diagonal room window sheen */
+    .mirror-optics {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(122deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.04) 26%,
+          transparent 38%,
+          rgba(255, 255, 255, 0.12) 54%,
+          rgba(255, 255, 255, 0.02) 64%,
+          transparent 76%),
+        linear-gradient(180deg, rgba(185, 204, 198, 0.10) 0%, rgba(16, 18, 18, 0.28) 100%);
+      background-size: 160% 100%, 100% 100%;
+      background-position: var(--sx, 35%) 0%, 0% 0%;
+      transition: background-position 0.18s ease-out;
+    }
+
+    /* Darkened tint specifically tuned for lawn/evening reflection physics */
+    .venue-scene[data-venue="lawn"] .mirror-refl { filter: brightness(0.66) contrast(1.1) saturate(0.75) hue-rotate(-14deg); }
+    .venue-scene[data-venue="evening"] .mirror-refl { filter: brightness(0.58) contrast(1.12) saturate(0.82); }
+    .venue-scene[data-venue="stage"] .mirror-refl { filter: brightness(0.76) contrast(1.08) saturate(0.95); }
+
+    /* =====================================================
+       ORGANIC, SHAPE-MATCHED FLORAL GARLANDS ON THE FRAME
+       - Side garlands hug the exact outer bezel (curved clip on arch/oval!)
+       - Bottom bed rests grounded ON THE FLOOR at the base (NEVER mid-mirror!)
+       ===================================================== */
+    .floral-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .floral-wrap.is-off { opacity: 0; }
+
+    .f-piece {
+      position: absolute;
+      object-fit: cover;
+      object-position: left center;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .f-piece.is-keyed {
+      mix-blend-mode: normal;
+      filter: drop-shadow(2px 4px 6px rgba(10, 6, 4, 0.48));
+    }
+
+    /* Side left garland hugging LEFT edge of mirror from curved shoulder to floor */
+    .f-left {
+      top: 46px;
+      left: 0px;
+      width: 118px;
+      height: 294px;
+      -webkit-mask-image:
+        linear-gradient(180deg, transparent 0%, #000 16%, #000 94%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 10%, #000 58%, transparent 72%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(180deg, transparent 0%, #000 16%, #000 94%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 10%, #000 58%, transparent 72%);
+      mask-composite: intersect;
+    }
+
+    /* Side right garland mirrored neatly onto RIGHT edge */
+    .f-right {
+      top: 46px;
+      right: 0px;
+      width: 118px;
+      height: 294px;
+      transform: scaleX(-1);
+      -webkit-mask-image:
+        linear-gradient(180deg, transparent 0%, #000 16%, #000 94%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 10%, #000 58%, transparent 72%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(180deg, transparent 0%, #000 16%, #000 94%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 10%, #000 58%, transparent 72%);
+      mask-composite: intersect;
+    }
+
+    /* Shape-aware shoulder curve adjustments */
+    .stand-assembly[data-shape="arch"] .f-left,
+    .stand-assembly[data-shape="arch"] .f-right {
+      top: 64px;
+      height: 274px;
+    }
+    .stand-assembly[data-shape="oval"] .f-left,
+    .stand-assembly[data-shape="oval"] .f-right {
+      top: 84px;
+      height: 234px;
+      -webkit-mask-image:
+        linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 8%, #000 56%, transparent 70%);
+      mask-image:
+        linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 8%, #000 56%, transparent 70%);
+    }
+
+    /* Grounded LOW bottom floral bed resting AT the mirror base (soft mound mask — zero flat boxy cuts!) */
+    .f-bottom {
+      left: 50%;
+      bottom: -36px;
+      width: 112px;
+      height: 196px;
+      transform-origin: center center;
+      transform: translateX(-50%) rotate(-90deg);
+      -webkit-mask-image:
+        radial-gradient(ellipse 92% 52% at 22% 50%, #000 56%, transparent 94%);
+      mask-image:
+        radial-gradient(ellipse 92% 52% at 22% 50%, #000 56%, transparent 94%);
+    }
+    .stand-assembly[data-shape="oval"] .f-bottom {
+      width: 98px;
+      height: 176px;
+      bottom: -24px;
+    }
+
+    .floral-wrap[data-place="left"] .f-right,
+    .floral-wrap[data-place="left"] .f-bottom { display: none; }
+    .floral-wrap[data-place="right"] .f-left,
+    .floral-wrap[data-place="right"] .f-bottom { display: none; }
+    .floral-wrap[data-place="bottom"] .f-left,
+    .floral-wrap[data-place="bottom"] .f-right { display: none; }
+    .floral-wrap[data-place="lshape"] .f-right { display: none; }
+
+    /* =====================================================
+       HAND-PAINTED BORDER (Tight shape-matched edge, clean alpha!)
+       ===================================================== */
+    /* Hand-painted border fitted cleanly so ALL side vines & peacocks show inside the slim frame */
+    .painted-art {
+      position: absolute;
+      inset: 5px;
+      width: calc(100% - 10px);
+      height: calc(100% - 10px);
+      object-fit: fill;
+      border-radius: inherit;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .mirror-frame[data-shape="oval"] .painted-art {
+      inset: 14px 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 28px);
+      border-radius: 999px;
+    }
+    .painted-art.is-keyed {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.5)) contrast(1.08) saturate(1.12);
+    }
+
+    /* =====================================================
+       FIXED-SCALE GLASS LETTERING (Never shifts or clips on zoom!)
+       ===================================================== */
+    .glass-text {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 18px;
+      pointer-events: none;
+    }
+
+    .glass-text.vinyl {
+      color: #FFFFFF;
+      background: radial-gradient(ellipse 80% 52% at center, rgba(16, 12, 10, 0.34) 0%, transparent 72%);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8), 0 0 1.5px rgba(0, 0, 0, 0.65);
+    }
+    /* Generous offset so flowers NEVER clip any letter ("W", "Umangi", etc.) */
+    .glass-text.vinyl[data-place="left"],
+    .glass-text.vinyl[data-place="lshape"] {
+      padding-left: 48px;
+      padding-right: 12px;
+    }
+    .glass-text.vinyl[data-place="right"] {
+      padding-left: 12px;
+      padding-right: 48px;
+    }
+    .glass-text.vinyl[data-place="bottom"] { padding-bottom: 58px; }
+    .glass-text.vinyl[data-place="lshape"] { padding-bottom: 54px; }
+
+    .glass-text.painted {
+      color: #F4D890;
+      padding: 24px 28px;
+      background: radial-gradient(ellipse 76% 52% at center, rgba(16, 10, 8, 0.44) 0%, transparent 74%);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.88), 0 0 1px rgba(244, 216, 144, 0.55);
+    }
+
+    .gt-eyebrow {
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 4px;
+      max-width: 100%;
+    }
+    .gt-names {
+      font-family: "Pinyon Script", "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      line-height: 1.05;
+      max-width: 100%;
+    }
+    .gt-line {
+      width: 22px;
+      height: 0.8px;
+      background: currentColor;
+      opacity: 0.58;
+      margin: 5px 0 4px;
+    }
+    .gt-date {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+    .gt-extra {
+      font-size: 7.5px;
+      font-style: italic;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    /* Clean initial photo preload — matches painted-04.jpg */
+    .real-photo-stage { position: absolute; inset: 0; z-index: 25; background: #1A1412; }
+    .real-photo-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .rp-controls {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(18, 12, 10, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFF8EE;
+      font-size: 11.5px;
+    }
+    .rp-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .card-spec-line { font-size: 12px; color: var(--muted); }
+
+    /* Magic scroll-slide reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================
+       PROCESS, SHORT FAQ & AHMEDABAD FOOTER
+       ===================================================== */
+    .info-band {
+      padding: 38px 0;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .step-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-n {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .step-t { font-size: 13px; font-weight: 600; }
+    .step-s { font-size: 11px; color: var(--muted); }
+
+    .faq-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    details.faq-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    details.faq-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    details.faq-box summary::-webkit-details-marker { display: none; }
+    details.faq-box summary::after { content: "+"; color: var(--accent); font-size: 16px; }
+    details.faq-box[open] summary::after { content: "−"; }
+    details.faq-box p { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    .footer {
+      background: var(--footer-bg);
+      color: var(--footer-ink);
+      padding: 36px 0 22px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.1fr 1fr;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer h4 {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+    .footer p, .footer li { font-size: 12.5px; color: var(--footer-muted); line-height: 1.6; }
+    .footer ul { list-style: none; display: grid; gap: 5px; }
+    .footer a:hover { color: #FFF; text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--footer-muted);
+    }
+
+    /* =====================================================
+       CUSTOMIZE MODAL
+       ===================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 10, 10, 0.58);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: min(520px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .form-grid { display: grid; gap: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .studio-layout { grid-template-columns: 1fr; }
+      .venue-rail {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 6px 10px;
+      }
+      .venue-rail .vec-btn { width: auto; flex-direction: row; padding: 6px 10px; }
+      .steps-row { grid-template-columns: 1fr 1fr; }
+      .faq-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .icon-toolbar { border-radius: 16px; }
+    }
+    @media (max-width: 780px) {
+      .mirrors-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 22px); }
+      .brand-city { display: none; }
+      .steps-row, .footer-grid, .form-row, .modal-actions { grid-template-columns: 1fr; }
+      .tool-lbl { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a href="#top" class="brand" aria-label="etchd mirrors home">
+          <svg class="brand-mark" viewBox="0 0 26 32" fill="none" aria-hidden="true">
+            <path d="M3 29V13a10 10 0 0 1 20 0v16H3Z" stroke="var(--accent)" stroke-width="2.1" fill="var(--accent-soft)"/>
+            <path d="M6.5 26V13a6.5 6.5 0 0 1 13 0v13" stroke="var(--accent-2)" stroke-width="0.9" opacity="0.75"/>
+            <path d="M7.5 20.5L16.5 10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.72"/>
+            <path d="M12.5 22.5L19 15" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+          <span class="brand-text">etchd <span>mirrors</span></span>
+        </a>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#mirrors">Mirrors</a>
+        <a href="#how">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="hdr-right">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button class="theme-btn active" data-set-theme="utsav">
+            <span class="dot" style="background:linear-gradient(135deg,#A61C3C 50%,#D4881C 50%);"></span>Utsav
+          </button>
+          <button class="theme-btn" data-set-theme="silver">
+            <span class="dot" style="background:linear-gradient(135deg,#0F1218 50%,#C7D4E5 50%);"></span>Silver
+          </button>
+        </div>
+
+        <button class="icon-btn" id="shareUrlBtn" title="Copy shareable link" aria-label="Share configuration URL">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </button>
+
+        <button class="btn-primary" id="openCustomize">Customize</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <h1 class="hero-title">Welcome mirrors for your <em>celebration.</em></h1>
+      <span class="hero-urgency"><span class="pulse-dot"></span>Gujarat only · Book early for weekend dates</span>
+    </section>
+
+    <section class="container" id="mirrors">
+      <!-- Unified single-row customization bar -->
+      <div class="icon-toolbar" role="toolbar" aria-label="Mirror customization bar">
+        <div class="toolbar-left">
+          <div class="tool-cluster" id="shapeTools">
+            <span class="tool-lbl">Shape</span>
+            <button class="vec-btn active" data-shape="arch" data-tip="Arch Mirror" aria-label="Arch Mirror">
+              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17V8a6 6 0 0 1 12 0v9H2Z"/></svg>
+            </button>
+            <button class="vec-btn" data-shape="rect" data-tip="Rectangle Mirror" aria-label="Rectangle Mirror">
+              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="1.5" width="12" height="15" rx="1.5"/></svg>
+            </button>
+            <button class="vec-btn" data-shape="oval" data-tip="Oval Mirror" aria-label="Oval Mirror">
+              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="9" rx="5.5" ry="7.4"/></svg>
+            </button>
+          </div>
+
+          <div class="tool-sep"></div>
+
+          <div class="tool-cluster" id="frameTools">
+            <span class="tool-lbl">Frame</span>
+            <button class="vec-btn active" data-frame="minimal" data-tip="Slim Hairline Frame" aria-label="Minimal Frame">Slim</button>
+            <button class="vec-btn" data-frame="ornate" data-tip="Ornate Carved Frame (Peacock Courtyard)" aria-label="Ornate Frame">Ornate</button>
+          </div>
+
+          <div class="tool-sep"></div>
+
+          <div class="tool-cluster" id="flowerTools">
+            <span class="tool-lbl">Flowers</span>
+            <button class="vec-btn active" data-flower="hydrangea" data-tip="White Hydrangea &amp; Blush Roses" aria-label="White Hydrangea">
+              <span class="f-dot" style="background:linear-gradient(135deg,#FFFDF9 50%,#F1C4C8 50%);"></span>
+            </button>
+            <button class="vec-btn" data-flower="marigold" data-tip="Marigold &amp; Jasmine (Genda/Mogra)" aria-label="Marigold and Jasmine">
+              <span class="f-dot" style="background:linear-gradient(135deg,#F28C1A 50%,#F7C927 50%);"></span>
+            </button>
+            <button class="vec-btn" data-flower="none" data-tip="No Florals (Clean Frame)" aria-label="No Florals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="toolbar-preview" id="editSummaryChip" type="button" title="Edit event, names &amp; date">
+          <span id="summaryChip">Wedding · Umangi &amp; Rohan · 14.02.2027</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Sticky side Venue rail + Two Mirrors -->
+      <div class="studio-layout">
+        <aside class="venue-rail" id="venueTools" aria-label="Venue location">
+          <span class="tool-lbl">Venue</span>
+          <button class="vec-btn active" data-venue="gate" data-tip="Banquet Hall Gate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M9 21v-8h6v8"/><path d="M2 21h20"/></svg>
+            Gate
+          </button>
+          <button class="vec-btn" data-venue="stage" data-tip="Center Stage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20M7 5c0 4 2 6 5 6s5-2 5-6"/></svg>
+            Stage
+          </button>
+          <button class="vec-btn" data-venue="lawn" data-tip="Outdoor Lawn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L4 14h16L12 3Z"/><path d="M12 14v7M6 21h12"/></svg>
+            Lawn
+          </button>
+          <button class="vec-btn" data-venue="evening" data-tip="Evening Reception">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            Night
+          </button>
+        </aside>
+
+        <div class="mirrors-grid">
+          <!-- SHARED SVG GRADIENT DEFS FOR REAL BRUSHED-METAL EASEL STANDS -->
+          <svg width="0" height="0" style="position:absolute;">
+            <defs>
+              <linearGradient id="easelMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--metal-dark);" />
+                <stop offset="40%" style="stop-color:var(--metal-hi);" />
+                <stop offset="72%" style="stop-color:var(--metal-mid);" />
+                <stop offset="100%" style="stop-color:var(--metal-dark);" />
+              </linearGradient>
+              <linearGradient id="easelBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--metal-dark);stop-opacity:0.85" />
+                <stop offset="50%" style="stop-color:var(--metal-mid);stop-opacity:0.85" />
+                <stop offset="100%" style="stop-color:var(--metal-dark);stop-opacity:0.85" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- CARD 1: FLORAL & VINYL (₹7,999) -->
+          <article class="mirror-card">
+            <div class="card-top">
+              <div class="card-title-row">
+                <h2 class="card-title">Floral &amp; Vinyl</h2>
+                <span class="card-price">₹7,999</span>
+                <span class="card-price-note">+ 10% deposit · 100 km</span>
+              </div>
+              <div class="view-pill">
+                <button class="active" data-view-card="floral" data-view="live">In Venue</button>
+                <button data-view-card="floral" data-view="photo">Real Photo</button>
+              </div>
+            </div>
+
+            <div class="venue-scene is-closeup" id="sceneFloral" data-venue="gate">
+              <div class="venue-bg" id="vbgFloral" style="background-image:url('assets/venue-gate.jpg');"></div>
+              <div class="venue-shade"></div>
+
+              <div class="scene-overlay-top">
+                <span class="scene-badge" id="vtagFloral">Hall Gate · Arch</span>
+                <button class="scene-zoom-btn" data-zoom="sceneFloral" title="Toggle close-up / real venue scale" aria-label="Toggle mirror zoom">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+                </button>
+              </div>
+
+              <div class="mirror-rig">
+                <div class="stand-assembly" id="asmFloral" data-shape="arch">
+                  <div class="floor-contact"></div>
+                  <div class="floor-sheen"></div>
+
+                  <!-- Architecturally accurate full-height A-frame brushed-metal easel behind mirror -->
+                  <svg class="easel-svg" viewBox="0 0 210 368" fill="none" aria-hidden="true">
+                    <!-- Rear perspective tripod leg -->
+                    <line x1="105" y1="60" x2="105" y2="352" stroke="url(#easelBack)" stroke-width="4.2" stroke-linecap="round"/>
+                    <!-- Left angled easel leg running behind shoulder to floor foot -->
+                    <line x1="58" y1="66" x2="26" y2="360" stroke="url(#easelMetal)" stroke-width="5.2" stroke-linecap="round"/>
+                    <!-- Right angled easel leg -->
+                    <line x1="152" y1="66" x2="184" y2="360" stroke="url(#easelMetal)" stroke-width="5.2" stroke-linecap="round"/>
+                    <!-- Horizontal mirror ledge bar -->
+                    <rect x="18" y="334" width="174" height="5.5" rx="2.7" fill="url(#easelMetal)"/>
+                    <!-- Subtle rubber floor foot caps -->
+                    <ellipse cx="26" cy="361" rx="4.5" ry="2.2" fill="#1E1815"/>
+                    <ellipse cx="184" cy="361" rx="4.5" ry="2.2" fill="#1E1815"/>
+                    <ellipse cx="105" cy="353" rx="3.8" ry="1.8" fill="#1E1815" opacity="0.7"/>
+                  </svg>
+
+                  <div class="mirror-frame" id="frameFloral" data-shape="arch" data-frame="minimal">
+                    <div class="mirror-glass">
+                      <!-- OPPOSITE-SIDE reflection (reflect-day.jpg, NOT venue-gate.jpg!) -->
+                      <div class="mirror-refl" id="reflFloral" style="background-image:url('assets/reflect-day.jpg');"></div>
+                      <div class="mirror-optics"></div>
+
+                      <div class="glass-text vinyl" id="floralText" data-place="left">
+                        <span class="gt-eyebrow" id="fEyebrow">Welcome to the Wedding of</span>
+                        <span class="gt-names" id="fNames">Umangi &amp; Rohan</span>
+                        <span class="gt-line"></span>
+                        <span class="gt-date" id="fDate">14.02.2027</span>
+                        <span class="gt-extra" id="fExtra">#UmangiWedsRohan</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Carved antique-gold crest crown shown in Ornate mode -->
+                  <svg class="ornate-crest" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                    <path d="M8 34C22 30 34 20 48 16C52 10 55 4 60 2C65 4 68 10 72 16C86 20 98 30 112 34C102 34 94 31 86 26C78 24 70 24 60 29C50 24 42 24 34 26C26 31 18 34 8 34Z" fill="url(#easelMetal)" stroke="var(--metal-dark)" stroke-width="1"/>
+                    <path d="M60 6C64 12 64 18 60 23C56 18 56 12 60 6Z" fill="var(--metal-hi)" opacity="0.9"/>
+                    <circle cx="44" cy="21" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="76" cy="21" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="28" cy="28" r="1.8" fill="var(--metal-hi)"/>
+                    <circle cx="92" cy="28" r="1.8" fill="var(--metal-hi)"/>
+                    <path d="M36 27C44 20 50 18 57 22M84 27C76 20 70 18 63 22" stroke="var(--metal-dark)" stroke-width="0.9" stroke-linecap="round"/>
+                  </svg>
+
+                  <!-- Floral & Vinyl ornate corner accents for Rectangle -->
+                  <svg class="ornate-corners" viewBox="0 0 186 334" fill="none" aria-hidden="true">
+                    <path d="M2 20V2H20M184 20V2H166M2 314V332H20M184 314V332H166" stroke="var(--metal-hi)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="6" cy="6" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="180" cy="6" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="6" cy="328" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="180" cy="328" r="2.2" fill="var(--metal-hi)"/>
+                  </svg>
+
+                  <!-- Organic shape-matched garlands ON outer frame & grounded floor bed -->
+                  <div class="floral-wrap" id="floralWrap" data-place="left">
+                    <img class="f-piece f-left" data-flower-img src="assets/floral-edge.jpg" alt="" />
+                    <img class="f-piece f-right" data-flower-img src="assets/floral-edge.jpg" alt="" />
+                    <img class="f-piece f-bottom" data-flower-img src="assets/floral-edge.jpg" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Placement icons tucked cleanly bottom-right -->
+              <div class="scene-overlay-bar" id="placeTools" aria-label="Flower placement">
+                <button class="vec-btn active" data-place="left" data-tip="Flowers: Left Side" aria-label="Left">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M4.5 3.5v9" stroke-width="3"/></svg>
+                </button>
+                <button class="vec-btn" data-place="right" data-tip="Flowers: Right Side" aria-label="Right">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M11.5 3.5v9" stroke-width="3"/></svg>
+                </button>
+                <button class="vec-btn" data-place="bottom" data-tip="Flowers: Base Mound" aria-label="Bottom">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M3.5 11.5h9" stroke-width="3"/></svg>
+                </button>
+                <button class="vec-btn" data-place="lshape" data-tip="Flowers: Left + Base" aria-label="Left and Bottom">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M4.5 3.5v8h8" stroke-width="2.8"/></svg>
+                </button>
+              </div>
+
+              <div class="real-photo-stage" id="rpFloral" hidden>
+                <img id="rpFloralImg" src="assets/floral-01.jpg" alt="Real Floral & Vinyl mirror" />
+                <div class="rp-controls">
+                  <button class="rp-btn" data-rp-step="floral" data-dir="-1">‹</button>
+                  <span id="rpFloralLabel">White Hydrangea (1/3)</span>
+                  <button class="rp-btn" data-rp-step="floral" data-dir="1">›</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span class="card-spec-line">3–4 days · Vinyl + floral bed · Easel ready</span>
+              <a class="btn-wa" id="waFloral" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- CARD 2: ARTISANAL PAINTED (₹9,999) -->
+          <article class="mirror-card">
+            <div class="card-top">
+              <div class="card-title-row">
+                <h2 class="card-title">Artisanal Painted</h2>
+                <span class="card-price">₹9,999</span>
+                <span class="card-price-note">+ 10% deposit · 100 km</span>
+              </div>
+              <div class="view-pill">
+                <button class="active" data-view-card="painted" data-view="live">In Venue</button>
+                <button data-view-card="painted" data-view="photo">Real Photo</button>
+              </div>
+            </div>
+
+            <div class="venue-scene is-closeup" id="scenePainted" data-venue="gate">
+              <div class="venue-bg" id="vbgPainted" style="background-image:url('assets/venue-gate.jpg');"></div>
+              <div class="venue-shade"></div>
+
+              <div class="scene-overlay-top">
+                <span class="scene-badge" id="vtagPainted">Hall Gate · Arch</span>
+                <button class="scene-zoom-btn" data-zoom="scenePainted" title="Toggle close-up / real venue scale" aria-label="Toggle mirror zoom">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+                </button>
+              </div>
+
+              <div class="mirror-rig">
+                <div class="stand-assembly" id="asmPainted" data-shape="arch">
+                  <div class="floor-contact"></div>
+                  <div class="floor-sheen"></div>
+
+                  <svg class="easel-svg" viewBox="0 0 210 368" fill="none" aria-hidden="true">
+                    <line x1="105" y1="60" x2="105" y2="352" stroke="url(#easelBack)" stroke-width="4.2" stroke-linecap="round"/>
+                    <line x1="58" y1="66" x2="26" y2="360" stroke="url(#easelMetal)" stroke-width="5.2" stroke-linecap="round"/>
+                    <line x1="152" y1="66" x2="184" y2="360" stroke="url(#easelMetal)" stroke-width="5.2" stroke-linecap="round"/>
+                    <rect x="18" y="334" width="174" height="5.5" rx="2.7" fill="url(#easelMetal)"/>
+                    <ellipse cx="26" cy="361" rx="4.5" ry="2.2" fill="#1E1815"/>
+                    <ellipse cx="184" cy="361" rx="4.5" ry="2.2" fill="#1E1815"/>
+                    <ellipse cx="105" cy="353" rx="3.8" ry="1.8" fill="#1E1815" opacity="0.7"/>
+                  </svg>
+
+                  <div class="mirror-frame" id="framePainted" data-shape="arch" data-frame="minimal">
+                    <div class="mirror-glass">
+                      <div class="mirror-refl" id="reflPainted" style="background-image:url('assets/reflect-day.jpg');"></div>
+                      <div class="mirror-optics"></div>
+
+                      <!-- Style 1: Royal Lotus & Twin Peacocks Border -->
+                      <img class="painted-art" id="paintedBorderImg" src="assets/painted-border.jpg" alt="" />
+
+                      <!-- Style 2: Hand-Painted Temple Gopuram, Hanging Mogra Garlands & Peacock Couple (inspired by uploaded ref) -->
+                      <svg class="temple-art" id="templeArtSvg" viewBox="0 0 170 318" preserveAspectRatio="xMidYMid slice" style="display:none;" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="maroonArch" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#6B1328"/>
+                            <stop offset="100%" stop-color="#8B1C34"/>
+                          </linearGradient>
+                          <linearGradient id="gopuramGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#A66A20"/>
+                            <stop offset="50%" stop-color="#E7B85B"/>
+                            <stop offset="100%" stop-color="#9A5B1A"/>
+                          </linearGradient>
+                          <linearGradient id="peacockBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1D4FB8"/>
+                            <stop offset="100%" stop-color="#0E2C75"/>
+                          </linearGradient>
+                        </defs>
+
+                        <!-- Deep Maroon Scalloped Hand-Painted Arch Canopy -->
+                        <path d="M0 0 H170 V92 C142 36 116 26 85 26 C54 26 28 36 0 92 Z" fill="url(#maroonArch)"/>
+                        <path d="M4 90 C30 38 56 29 85 29 C114 29 140 38 166 90" fill="none" stroke="#EBC975" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+                        <!-- Gold floral dots across maroon canopy -->
+                        <g fill="#F0CF7A" opacity="0.88">
+                          <circle cx="85" cy="12" r="2.2"/><circle cx="70" cy="14" r="1.6"/><circle cx="100" cy="14" r="1.6"/>
+                          <circle cx="52" cy="20" r="1.8"/><circle cx="118" cy="20" r="1.8"/>
+                          <circle cx="34" cy="30" r="1.6"/><circle cx="136" cy="30" r="1.6"/>
+                          <circle cx="18" cy="48" r="1.7"/><circle cx="152" cy="48" r="1.7"/>
+                          <circle cx="85" cy="20" r="1.3"/><circle cx="62" cy="22" r="1.2"/><circle cx="108" cy="22" r="1.2"/>
+                        </g>
+
+                        <!-- Hanging Mogra Jasmine Garlands + Maroon Bead Tassels + Pink Lotus Buds -->
+                        <g>
+                          <!-- Leftmost white mogra -->
+                          <line x1="15" y1="68" x2="15" y2="112" stroke="#F8F5EE" stroke-width="5.2" stroke-dasharray="3.2 1.2" stroke-linecap="round"/>
+                          <path d="M11 112 Q15 123 19 112 Z" fill="#C94B7F"/>
+                          <!-- Left maroon tassel -->
+                          <line x1="30" y1="52" x2="30" y2="88" stroke="#8C1D35" stroke-width="3.2" stroke-dasharray="2.2 1.8"/>
+                          <path d="M27.5 88 L30 96 L32.5 88 Z" fill="#C94B7F"/>
+                          <!-- Mid-left white mogra -->
+                          <line x1="46" y1="42" x2="46" y2="96" stroke="#FAF7F0" stroke-width="5.4" stroke-dasharray="3.2 1.2" stroke-linecap="round"/>
+                          <path d="M41.5 96 Q46 108 50.5 96 Z" fill="#C94B7F"/>
+                          <!-- Inner-left maroon tassel -->
+                          <line x1="63" y1="33" x2="63" y2="70" stroke="#8C1D35" stroke-width="3.2" stroke-dasharray="2.2 1.8"/>
+                          <path d="M60.5 70 L63 78 L65.5 70 Z" fill="#C94B7F"/>
+                          <!-- Center tallest white mogra -->
+                          <line x1="85" y1="28" x2="85" y2="78" stroke="#FFFDF8" stroke-width="5.8" stroke-dasharray="3.4 1.2" stroke-linecap="round"/>
+                          <path d="M80.5 78 Q85 90 89.5 78 Z" fill="#C94B7F"/>
+                          <!-- Small white kolam motif beneath center bud -->
+                          <g transform="translate(85,99)" stroke="#FFFFFF" stroke-width="0.95" fill="none" opacity="0.92">
+                            <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)"/>
+                            <line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/>
+                            <circle cx="0" cy="0" r="1.4" fill="#FFFFFF"/>
+                          </g>
+                          <!-- Inner-right maroon tassel -->
+                          <line x1="107" y1="33" x2="107" y2="70" stroke="#8C1D35" stroke-width="3.2" stroke-dasharray="2.2 1.8"/>
+                          <path d="M104.5 70 L107 78 L109.5 70 Z" fill="#C94B7F"/>
+                          <!-- Mid-right white mogra -->
+                          <line x1="124" y1="42" x2="124" y2="96" stroke="#FAF7F0" stroke-width="5.4" stroke-dasharray="3.2 1.2" stroke-linecap="round"/>
+                          <path d="M119.5 96 Q124 108 128.5 96 Z" fill="#C94B7F"/>
+                          <!-- Right maroon tassel -->
+                          <line x1="140" y1="52" x2="140" y2="88" stroke="#8C1D35" stroke-width="3.2" stroke-dasharray="2.2 1.8"/>
+                          <path d="M137.5 88 L140 96 L142.5 88 Z" fill="#C94B7F"/>
+                          <!-- Rightmost white mogra -->
+                          <line x1="155" y1="68" x2="155" y2="112" stroke="#F8F5EE" stroke-width="5.2" stroke-dasharray="3.2 1.2" stroke-linecap="round"/>
+                          <path d="M151 112 Q155 123 159 112 Z" fill="#C94B7F"/>
+                        </g>
+
+                        <!-- BOTTOM SCENE: Golden Temple Gopuram (Right) -->
+                        <g transform="translate(114,196)">
+                          <polygon points="8,116 54,116 48,86 14,86" fill="url(#gopuramGold)" stroke="#6B3C12" stroke-width="0.6"/>
+                          <polygon points="12,86 50,86 45,62 17,62" fill="#9B2335" stroke="#EBC975" stroke-width="0.7"/>
+                          <polygon points="16,62 46,62 42,40 20,40" fill="url(#gopuramGold)" stroke="#6B3C12" stroke-width="0.6"/>
+                          <polygon points="20,40 42,40 39,22 23,22" fill="#A62B3C" stroke="#EBC975" stroke-width="0.6"/>
+                          <path d="M23 22 Q31 6 39 22 Z" fill="url(#gopuramGold)" stroke="#6B3C12" stroke-width="0.6"/>
+                          <!-- Tiny temple kala finials -->
+                          <line x1="27" y1="11" x2="27" y2="6" stroke="#F5D782" stroke-width="1.1"/>
+                          <line x1="31" y1="9" x2="31" y2="3" stroke="#F5D782" stroke-width="1.2"/>
+                          <line x1="35" y1="11" x2="35" y2="6" stroke="#F5D782" stroke-width="1.1"/>
+                          <!-- Tiered windows / pilasters -->
+                          <g fill="#F8E1A2" opacity="0.85">
+                            <rect x="20" y="92" width="3" height="16"/><rect x="29" y="92" width="4" height="16"/><rect x="39" y="92" width="3" height="16"/>
+                            <rect x="22" y="68" width="3" height="11"/><rect x="29" y="68" width="4" height="11"/><rect x="37" y="68" width="3" height="11"/>
+                            <rect x="24" y="45" width="3" height="11"/><rect x="30" y="45" width="3" height="11"/><rect x="35" y="45" width="3" height="11"/>
+                          </g>
+                        </g>
+
+                        <!-- Banana leaves behind couple -->
+                        <path d="M106 296 C98 272 86 248 76 232 C89 245 104 268 112 294 Z" fill="#3D7A32"/>
+                        <path d="M110 292 C106 266 102 246 98 232 C106 248 113 270 116 292 Z" fill="#5B9E3E"/>
+
+                        <!-- Hand-Painted South Indian Bride & Groom -->
+                        <g transform="translate(88,244)">
+                          <!-- Groom ivory veshti/kurta -->
+                          <path d="M22 24 C29 24 34 32 34 62 H18 V32 C18 26 19 24 22 24 Z" fill="#F6F1E6" stroke="#8C7E6A" stroke-width="0.5"/>
+                          <circle cx="24" cy="14" r="5.5" fill="#C98D63"/>
+                          <path d="M18.5 13 C19 6 29 6 29.5 13 C27 10 21 10 18.5 13 Z" fill="#1F1916"/>
+                          <!-- Bride deep maroon saree & gold zari -->
+                          <path d="M10 30 C16 30 22 38 24 66 H4 C3 48 5 34 10 30 Z" fill="#8B152A" stroke="#E5B85A" stroke-width="0.7"/>
+                          <path d="M10 31 L20 62" stroke="#E5B85A" stroke-width="1.2" opacity="0.85"/>
+                          <circle cx="13" cy="21" r="5" fill="#C98D63"/>
+                          <path d="M8 20 C8.5 14 17.5 14 18 20 Z" fill="#1C1513"/>
+                          <!-- Jasmine veni on hair bun -->
+                          <circle cx="8" cy="22" r="2.2" fill="#FFFDF6"/>
+                        </g>
+
+                        <!-- Lush Emerald & Gold Peacock Tail Spread -->
+                        <g transform="translate(0,264)">
+                          <path d="M0 16 Q42 6 88 26 Q98 38 82 54 H0 Z" fill="#3B8C40"/>
+                          <g fill="#195E45" stroke="#DFC066" stroke-width="0.8">
+                            <ellipse cx="14" cy="36" rx="5.5" ry="7"/><ellipse cx="29" cy="32" rx="5.5" ry="7"/>
+                            <ellipse cx="45" cy="35" rx="5.5" ry="7"/><ellipse cx="61" cy="38" rx="5.5" ry="7"/>
+                            <ellipse cx="76" cy="43" rx="5" ry="6.2"/>
+                            <ellipse cx="22" cy="46" rx="5" ry="6"/><ellipse cx="38" cy="47" rx="5" ry="6"/><ellipse cx="55" cy="48" rx="5" ry="6"/>
+                          </g>
+                          <g fill="#1E4B9E">
+                            <circle cx="14" cy="36" r="2.5"/><circle cx="29" cy="32" r="2.5"/><circle cx="45" cy="35" r="2.5"/>
+                            <circle cx="61" cy="38" r="2.3"/><circle cx="76" cy="43" r="2.1"/>
+                            <circle cx="22" cy="46" r="2.1"/><circle cx="38" cy="47" r="2.1"/><circle cx="55" cy="48" r="2"/>
+                          </g>
+                        </g>
+
+                        <!-- Royal Blue Peacock Body & Neck -->
+                        <g transform="translate(36,216)">
+                          <path d="M12 66 C8 54 14 40 20 26 C22 18 20 12 22 9 C25 7 30 9 30 14 C30 22 26 28 28 38 C32 48 36 56 32 68 Z" fill="url(#peacockBlue)"/>
+                          <path d="M27 12 L33 13.5 L28 15 Z" fill="#E8B955"/>
+                          <circle cx="25.5" cy="11.5" r="1.2" fill="#FFFFFF"/>
+                          <!-- Crest plumes -->
+                          <line x1="22" y1="8" x2="18" y2="2" stroke="#18479E" stroke-width="0.9"/>
+                          <line x1="24" y1="7" x2="23" y2="1" stroke="#18479E" stroke-width="0.9"/>
+                          <line x1="26" y1="7" x2="28" y2="2" stroke="#18479E" stroke-width="0.9"/>
+                          <circle cx="18" cy="2" r="1.5" fill="#4BA886"/><circle cx="23" cy="1" r="1.5" fill="#4BA886"/><circle cx="28" cy="2" r="1.5" fill="#4BA886"/>
+                          <!-- Gold painted wing -->
+                          <ellipse cx="20" cy="54" rx="9" ry="12" fill="#D49A2A" stroke="#7A4C10" stroke-width="0.6"/>
+                        </g>
+
+                        <!-- Pink Lotus Blossoms Along Base -->
+                        <g>
+                          <!-- Left lotus -->
+                          <g transform="translate(22,262)">
+                            <path d="M-12 4 C-10 -8 -4 -12 0 -14 C4 -12 10 -8 12 4 Z" fill="#DF6C9F"/>
+                            <path d="M-7 5 C-6 -6 -2 -10 0 -12 C2 -10 6 -6 7 5 Z" fill="#F29AC0"/>
+                            <path d="M-2 5 C-2 -3 0 -7 0 -8 C0 -7 2 -3 2 5 Z" fill="#FCE0EC"/>
+                          </g>
+                          <!-- Center lotus behind couple -->
+                          <g transform="translate(74,272)">
+                            <path d="M-11 4 C-9 -6 -3 -10 0 -12 C3 -10 9 -6 11 4 Z" fill="#D65B90"/>
+                            <path d="M-6 4 C-5 -5 -2 -9 0 -10 C2 -9 5 -5 6 4 Z" fill="#F092BA"/>
+                          </g>
+                          <!-- Bottom-center lotus -->
+                          <g transform="translate(88,298)">
+                            <path d="M-11 4 C-9 -6 -3 -9 0 -11 C3 -9 9 -6 11 4 Z" fill="#DF6C9F"/>
+                            <path d="M-6 4 C-5 -4 -2 -7 0 -9 C2 -7 5 -4 6 4 Z" fill="#F5A7C8"/>
+                          </g>
+                          <!-- Bottom right tiny lotus -->
+                          <g transform="translate(132,306)">
+                            <path d="M-9 3 C-7 -5 -2 -7 0 -8 C2 -7 7 -5 9 3 Z" fill="#D65B90"/>
+                          </g>
+                        </g>
+                      </svg>
+
+                      <div class="glass-text painted" id="paintedText">
+                        <span class="gt-eyebrow" id="pEyebrow">Welcome to the Wedding of</span>
+                        <span class="gt-names" id="pNames">Umangi &amp; Rohan</span>
+                        <span class="gt-line"></span>
+                        <span class="gt-date" id="pDate">14.02.2027</span>
+                        <span class="gt-extra" id="pExtra">#UmangiWedsRohan</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Carved antique-gold crest crown shown in Ornate mode -->
+                  <svg class="ornate-crest" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                    <path d="M8 34C22 30 34 20 48 16C52 10 55 4 60 2C65 4 68 10 72 16C86 20 98 30 112 34C102 34 94 31 86 26C78 24 70 24 60 29C50 24 42 24 34 26C26 31 18 34 8 34Z" fill="url(#easelMetal)" stroke="var(--metal-dark)" stroke-width="1"/>
+                    <path d="M60 6C64 12 64 18 60 23C56 18 56 12 60 6Z" fill="var(--metal-hi)" opacity="0.9"/>
+                    <circle cx="44" cy="21" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="76" cy="21" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="28" cy="28" r="1.8" fill="var(--metal-hi)"/>
+                    <circle cx="92" cy="28" r="1.8" fill="var(--metal-hi)"/>
+                    <path d="M36 27C44 20 50 18 57 22M84 27C76 20 70 18 63 22" stroke="var(--metal-dark)" stroke-width="0.9" stroke-linecap="round"/>
+                  </svg>
+
+                  <svg class="ornate-corners" viewBox="0 0 186 334" fill="none" aria-hidden="true">
+                    <path d="M2 20V2H20M184 20V2H166M2 314V332H20M184 314V332H166" stroke="var(--metal-hi)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="6" cy="6" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="180" cy="6" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="6" cy="328" r="2.2" fill="var(--metal-hi)"/>
+                    <circle cx="180" cy="328" r="2.2" fill="var(--metal-hi)"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Painting style switch tucked bottom-right symmetrically with Floral card -->
+              <div class="scene-overlay-bar" id="artTools" aria-label="Hand-painting style">
+                <button class="vec-btn active" data-art="lotus" data-tip="Art: Lotus &amp; Peacock Border">Lotus</button>
+                <button class="vec-btn" data-art="temple" data-tip="Art: Temple, Garlands &amp; Peacock">Temple</button>
+              </div>
+
+              <div class="real-photo-stage" id="rpPainted" hidden>
+                <img id="rpPaintedImg" src="assets/painted-04.jpg" alt="Real Artisanal Painted mirror" />
+                <div class="rp-controls">
+                  <button class="rp-btn" data-rp-step="painted" data-dir="-1">‹</button>
+                  <span id="rpPaintedLabel">Peacock Courtyard (1/3)</span>
+                  <button class="rp-btn" data-rp-step="painted" data-dir="1">›</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span class="card-spec-line">8–10 days · Hand-painted art · Keepsake</span>
+              <a class="btn-wa" id="waPainted" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS & SHORT FAQ ================= -->
+    <section class="info-band reveal" id="how">
+      <div class="container">
+        <div class="steps-row">
+          <div class="step-chip"><span class="step-n">01</span><div><div class="step-t">Pick style</div><div class="step-s">Vinyl or painted</div></div></div>
+          <div class="step-chip"><span class="step-n">02</span><div><div class="step-t">WhatsApp first</div><div class="step-s">Lock your event date early</div></div></div>
+          <div class="step-chip"><span class="step-n">03</span><div><div class="step-t">10% deposit</div><div class="step-s">Starts studio crafting</div></div></div>
+          <div class="step-chip"><span class="step-n">04</span><div><div class="step-t">Gujarat delivery</div><div class="step-s">Up to 100 km from Ahmedabad</div></div></div>
+        </div>
+
+        <div class="faq-row">
+          <details class="faq-box">
+            <summary>Delivery area?</summary>
+            <p>Local Gujarat orders only. ₹7,999 &amp; ₹9,999 include setup within 100 km of Ahmedabad.</p>
+          </details>
+          <details class="faq-box">
+            <summary>Hindi / Gujarati text?</summary>
+            <p>Yes — English, Hindi, Gujarati &amp; custom couple motifs supported.</p>
+          </details>
+          <details class="faq-box">
+            <summary>How to confirm early?</summary>
+            <p>Message on WhatsApp with your date and pay a 10% additional booking deposit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= AHMEDABAD STUDIO FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="color:#FFF7EC;margin-bottom:8px;" aria-label="etchd mirrors home">
+            <svg class="brand-mark" viewBox="0 0 26 32" fill="none" aria-hidden="true">
+              <path d="M3 29V13a10 10 0 0 1 20 0v16H3Z" stroke="#E9C676" stroke-width="2.1" fill="rgba(233,198,118,0.12)"/>
+              <path d="M7.5 20.5L16.5 10" stroke="#FFF7EC" stroke-width="1.35" stroke-linecap="round" opacity="0.8"/>
+              <path d="M12.5 22.5L19 15" stroke="#F4DFA8" stroke-width="0.95" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+            <span class="brand-text">etchd <span style="color:#E9C676;">mirrors</span></span>
+          </a>
+          <p>Custom welcome mirrors crafted in Ahmedabad for local Gujarat weddings, haldi, sangeet &amp; events.</p>
+        </div>
+        <div>
+          <h4>Pricing (100 km)</h4>
+          <ul>
+            <li>Floral &amp; Vinyl — ₹7,999</li>
+            <li>Artisanal Painted — ₹9,999</li>
+            <li>+10% booking deposit</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Studio Address</h4>
+          <p>
+            No. 14, Near Vijay Cross Road<br />
+            Navrangpura, Ahmedabad – 380009<br />
+            Gujarat · Mon–Sun, 10 AM – 8 PM
+          </p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+918200575003">+91 82005 75003</a> (WhatsApp)</li>
+            <li><a href="tel:+918200483729">+91 82004 83729</a> (Events)</li>
+            <li><a href="mailto:gaurav.mishra.cx@gmail.com">gaurav.mishra.cx@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/etchd.mirrors/" target="_blank" rel="noopener">@etchd.mirrors</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 etchd mirrors · Ahmedabad, Gujarat</span>
+        <span>Local Gujarat orders only · Message early on WhatsApp to reserve your date.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CUSTOMIZE MODAL ================= -->
+  <div class="modal-backdrop" id="customModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customTitle">
+      <div class="modal-head">
+        <h3 class="serif" id="customTitle" style="font-size:28px;">Customize for me</h3>
+        <button class="icon-btn" id="closeCustom" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form class="form-grid" id="customForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="cEvent">Event Type</label>
+            <select id="cEvent">
+              <option value="Wedding">Wedding</option>
+              <option value="Haldi / Mehendi">Haldi / Mehendi</option>
+              <option value="Sangeet">Sangeet</option>
+              <option value="Engagement">Engagement / Roka</option>
+              <option value="Reception">Reception</option>
+              <option value="Birthday">Birthday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cShape">Mirror Shape</label>
+            <select id="cShape">
+              <option value="arch">Arch</option>
+              <option value="rect">Rectangle</option>
+              <option value="oval">Oval</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cNames">Names</label>
+            <input id="cNames" type="text" maxlength="32" required />
+          </div>
+          <div class="field">
+            <label for="cDate">Event Date</label>
+            <input id="cDate" type="text" maxlength="18" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cExtra">Additional Text / Hashtag</label>
+          <input id="cExtra" type="text" maxlength="46" placeholder="#UmangiWedsRohan" />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cVenue">Venue</label>
+            <select id="cVenue">
+              <option value="gate">Hall Gate</option>
+              <option value="stage">Center Stage</option>
+              <option value="lawn">Outdoor Lawn</option>
+              <option value="evening">Reception Night</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cFlower">Flowers (₹7,999 Vinyl)</label>
+            <select id="cFlower">
+              <option value="hydrangea">White Hydrangea</option>
+              <option value="marigold">Marigold &amp; Jasmine</option>
+              <option value="none">No Florals</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cPlace">Flower Placement</label>
+          <select id="cPlace">
+            <option value="left">Left Side</option>
+            <option value="right">Right Side</option>
+            <option value="bottom">Base Mound</option>
+            <option value="lshape">Left + Base</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary" style="width:100%;">Apply to Preview</button>
+          <a class="btn-wa" id="customWaSend" href="#" target="_blank" rel="noopener" style="width:100%;">Send on WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WA_NUMBER = "918200575003";
+
+    /* Physically accurate OPPOSITE-SIDE reflection mapping!
+       Mirror NEVER reflects the wall/door directly behind it. */
+    const VENUES = {
+      gate: {
+        label: "Hall Gate",
+        bg: "assets/venue-gate.jpg",
+        refl: "assets/reflect-day.jpg"         // Sunlit lobby across from the entrance door
+      },
+      stage: {
+        label: "Center Stage",
+        bg: "assets/venue-stage.jpg",
+        refl: "assets/reflect-evening.jpg"     // Candlelit seated hall facing the stage
+      },
+      lawn: {
+        label: "Outdoor Lawn",
+        bg: "assets/venue-lawn.jpg",
+        refl: "assets/reflect-evening.jpg"     // Dusk string lights & opposite garden glow
+      },
+      evening: {
+        label: "Reception",
+        bg: "assets/reflect-evening.jpg",
+        refl: "assets/venue-stage.jpg"         // Draped stage opposite the reception tables
+      }
+    };
+
+    const REAL_PHOTOS = {
+      floral: [
+        { src: "assets/floral-01.jpg", label: "White Hydrangea" },
+        { src: "assets/floral-02.jpg", label: "Blush Garden Rose" },
+        { src: "assets/floral-03.jpg", label: "Terracotta & Pampas" }
+      ],
+      painted: [
+        { src: "assets/painted-04.jpg", label: "Temple & Garlands" },
+        { src: "assets/painted-02.jpg", label: "Peacock Courtyard" },
+        { src: "assets/painted-03.jpg", label: "Jasmine Sangeet" }
+      ]
+    };
+
+    const FLOWERS = {
+      hydrangea: { label: "White Hydrangea", src: "assets/floral-edge.jpg" },
+      marigold: { label: "Marigold & Jasmine", src: "assets/marigold-edge.jpg" },
+      none: { label: "No Florals", src: "" }
+    };
+
+    const EYEBROWS = {
+      Wedding: "Welcome to the Wedding of",
+      "Haldi / Mehendi": "Haldi & Mehendi",
+      Sangeet: "Sangeet Night",
+      Engagement: "Engagement of",
+      Reception: "Reception of",
+      Birthday: "Celebrating"
+    };
+
+    const state = {
+      theme: "utsav",
+      venue: "gate",
+      shape: "arch",
+      frame: "minimal",
+      art: "lotus",
+      flower: "hydrangea",
+      place: "left",
+      eventType: "Wedding",
+      names: "Umangi & Rohan",
+      date: "14.02.2027",
+      extra: "#UmangiWedsRohan",
+      rpIdx: { floral: 0, painted: 0 }
+    };
+
+    (function loadFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("theme") && ["utsav", "silver"].includes(p.get("theme"))) state.theme = p.get("theme");
+      if (p.get("venue") && VENUES[p.get("venue")]) state.venue = p.get("venue");
+      if (p.get("shape") && ["arch", "rect", "oval"].includes(p.get("shape"))) state.shape = p.get("shape");
+      if (p.get("frame") && ["minimal", "ornate"].includes(p.get("frame"))) state.frame = p.get("frame");
+      if (p.get("art") && ["lotus", "temple"].includes(p.get("art"))) state.art = p.get("art");
+      if (p.get("flower") && FLOWERS[p.get("flower")]) state.flower = p.get("flower");
+      if (p.get("place") && ["left", "right", "bottom", "lshape"].includes(p.get("place"))) state.place = p.get("place");
+      if (p.get("event") && EYEBROWS[p.get("event")]) state.eventType = p.get("event");
+      if (p.get("names")) state.names = p.get("names");
+      if (p.get("date")) state.date = p.get("date");
+      if (p.has("extra")) state.extra = p.get("extra");
+    })();
+
+    const shapeLabel = s => ({ arch: "Arch", rect: "Rectangle", oval: "Oval" }[s] || s);
+    const placeLabel = p => ({ left: "Left", right: "Right", bottom: "Base Mound", lshape: "Left + Base" }[p] || p);
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function exportConfigUrl() {
+      const p = new URLSearchParams({
+        theme: state.theme, venue: state.venue, shape: state.shape,
+        frame: state.frame, art: state.art,
+        flower: state.flower, place: state.place, event: state.eventType,
+        names: state.names, date: state.date, extra: state.extra
+      });
+      return `${window.location.origin}${window.location.pathname}?${p.toString()}`;
+    }
+
+    function buildWaUrl(craft) {
+      const isPainted = craft === "painted";
+      const title = isPainted ? "Artisanal Painted (₹9,999 + 10% deposit)" : "Floral & Vinyl (₹7,999 + 10% deposit)";
+      const artLine = isPainted
+        ? `\nArtwork: ${state.art === "temple" ? "Temple & Hanging Garlands" : "Lotus & Twin Peacocks"}`
+        : `\nFlowers: ${FLOWERS[state.flower].label}${state.flower !== "none" ? ` (${placeLabel(state.place)})` : ""}`;
+      const extraLine = state.extra.trim() ? `\nExtra: ${state.extra.trim()}` : "";
+      const msg =
+        `Namaste etchd mirrors (Ahmedabad)! I'd like to book early (Gujarat):\n` +
+        `• ${title}\n• ${state.eventType} · ${shapeLabel(state.shape)} (${state.frame === "ornate" ? "Ornate Frame" : "Slim Frame"}) · ${VENUES[state.venue].label}${artLine}\n` +
+        `• Names: ${state.names}\n• Date: ${state.date || "TBD"}${extraLine}\n• Preview: ${exportConfigUrl()}`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    /* Clean black-to-alpha keying (higher threshold for painted border removes gray halos!) */
+    const keyedCache = {};
+    function loadKeyed(src, low, high, cb) {
+      if (!src) return cb("", false);
+      const cacheKey = `${src}_${low}_${high}`;
+      if (keyedCache[cacheKey]) return cb(keyedCache[cacheKey], true);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          const s = Math.min(1, 880 / img.naturalWidth);
+          c.width = Math.round(img.naturalWidth * s);
+          c.height = Math.round(img.naturalHeight * s);
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const data = ctx.getImageData(0, 0, c.width, c.height);
+          const d = data.data;
+          const span = Math.max(1, high - low);
+          for (let i = 0; i < d.length; i += 4) {
+            const lum = Math.max(d[i], d[i + 1], d[i + 2]);
+            if (lum <= low) d[i + 3] = 0;
+            else if (lum < high) d[i + 3] = Math.round(((lum - low) / span) * 255);
+          }
+          ctx.putImageData(data, 0, 0);
+          const url = c.toDataURL("image/png");
+          keyedCache[cacheKey] = url;
+          cb(url, true);
+        } catch {
+          cb(src, false);
+        }
+      };
+      img.src = src;
+    }
+
+    function syncFlowers() {
+      const wrap = document.getElementById("floralWrap");
+      const imgs = wrap.querySelectorAll("[data-flower-img]");
+      if (state.flower === "none") {
+        wrap.classList.add("is-off");
+        return;
+      }
+      wrap.classList.remove("is-off");
+      wrap.setAttribute("data-place", state.place);
+      loadKeyed(FLOWERS[state.flower].src, 22, 62, (url, keyed) => {
+        imgs.forEach(el => {
+          el.src = url;
+          el.classList.toggle("is-keyed", keyed);
+        });
+      });
+    }
+
+    function syncPainted() {
+      const el = document.getElementById("paintedBorderImg");
+      loadKeyed("assets/painted-border.jpg", 26, 72, (url, keyed) => {
+        el.src = url;
+        el.classList.toggle("is-keyed", keyed);
+      });
+    }
+
+    function syncAll(skipHistory) {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll("[data-set-theme]").forEach(b =>
+        b.classList.toggle("active", b.dataset.setTheme === state.theme)
+      );
+
+      const v = VENUES[state.venue];
+      ["Floral", "Painted"].forEach(k => {
+        document.getElementById(`scene${k}`).setAttribute("data-venue", state.venue);
+        document.getElementById(`vbg${k}`).style.backgroundImage = `url('${v.bg}')`;
+        document.getElementById(`refl${k}`).style.backgroundImage = `url('${v.refl}')`; // OPPOSITE side reflection!
+        document.getElementById(`vtag${k}`).textContent = `${v.label} · ${shapeLabel(state.shape)}${state.frame === "ornate" ? " · Ornate" : ""}`;
+        document.getElementById(`frame${k}`).setAttribute("data-shape", state.shape);
+        document.getElementById(`frame${k}`).setAttribute("data-frame", state.frame);
+        document.getElementById(`asm${k}`).setAttribute("data-shape", state.shape);
+        document.getElementById(`asm${k}`).setAttribute("data-frame", state.frame);
+      });
+
+      // Toggle Artisanal Painted artwork (Lotus Border vs Temple & Garlands)
+      // Note: SVGElement doesn't reliably map .hidden property -> use toggleAttribute/style!
+      const isTemple = state.art === "temple";
+      document.getElementById("paintedBorderImg").style.display = isTemple ? "none" : "block";
+      const templeSvg = document.getElementById("templeArtSvg");
+      templeSvg.removeAttribute("hidden");
+      templeSvg.style.display = isTemple ? "block" : "none";
+      document.getElementById("paintedText").classList.toggle("temple-mode", isTemple);
+
+      syncFlowers();
+
+      const textPlace = state.flower === "none" ? "none" : state.place;
+      document.getElementById("floralText").setAttribute("data-place", textPlace);
+
+      const eb = EYEBROWS[state.eventType] || "Welcome";
+      document.getElementById("fEyebrow").textContent = eb;
+      document.getElementById("pEyebrow").textContent = eb;
+      document.getElementById("fNames").textContent = state.names;
+      document.getElementById("pNames").textContent = state.names;
+      document.getElementById("fDate").textContent = state.date;
+      document.getElementById("pDate").textContent = state.date;
+      document.getElementById("fExtra").textContent = state.extra;
+      document.getElementById("pExtra").textContent = state.extra;
+      document.getElementById("fExtra").hidden = !state.extra.trim();
+      document.getElementById("pExtra").hidden = !state.extra.trim();
+
+      document.getElementById("summaryChip").textContent =
+        `${state.eventType} · ${state.names}${state.date ? ` · ${state.date}` : ""}`;
+
+      document.querySelectorAll("#venueTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.venue === state.venue));
+      document.querySelectorAll("#shapeTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.shape === state.shape));
+      document.querySelectorAll("#frameTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.frame === state.frame));
+      document.querySelectorAll("#artTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.art === state.art));
+      document.querySelectorAll("#flowerTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.flower === state.flower));
+      document.querySelectorAll("#placeTools .vec-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.place === state.place);
+        b.disabled = state.flower === "none";
+      });
+
+      document.getElementById("waFloral").href = buildWaUrl("floral");
+      document.getElementById("waPainted").href = buildWaUrl("painted");
+      document.getElementById("customWaSend").href = buildWaUrl("floral");
+
+      if (!skipHistory) {
+        try { window.history.replaceState({}, "", exportConfigUrl()); } catch {}
+      }
+    }
+
+    /* Realistic cursor reflection parallax + auto-settle into venue */
+    const settleTimers = {};
+    function scheduleSettle(sceneId, delayMs = 2400) {
+      clearTimeout(settleTimers[sceneId]);
+      settleTimers[sceneId] = setTimeout(() => {
+        const el = document.getElementById(sceneId);
+        if (el && !el.matches(":hover")) el.classList.remove("is-closeup");
+      }, delayMs);
+    }
+
+    ["sceneFloral", "scenePainted"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("pointerenter", e => {
+        if (e.pointerType === "touch") return;
+        clearTimeout(settleTimers[id]);
+        el.classList.add("is-closeup");
+      });
+      el.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") return;
+        const r = el.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--rx", `${(-nx * 14).toFixed(1)}px`);
+        el.style.setProperty("--ry", `${(-ny * 10).toFixed(1)}px`);
+        el.style.setProperty("--sx", `${(50 + nx * 70).toFixed(1)}%`);
+      });
+      el.addEventListener("pointerleave", e => {
+        if (e.pointerType === "touch") return;
+        el.classList.remove("is-closeup");
+        el.style.setProperty("--rx", "0px");
+        el.style.setProperty("--ry", "0px");
+        el.style.setProperty("--sx", "35%");
+      });
+      el.addEventListener("click", e => {
+        if (e.target.closest("button") || e.target.closest("a")) return;
+        el.classList.toggle("is-closeup");
+      });
+      scheduleSettle(id, 2400);
+    });
+
+    document.querySelectorAll("[data-zoom]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const el = document.getElementById(btn.dataset.zoom);
+        clearTimeout(settleTimers[btn.dataset.zoom]);
+        el.classList.toggle("is-closeup");
+      });
+    });
+
+    document.querySelectorAll("[data-set-theme]").forEach(b =>
+      b.addEventListener("click", () => { state.theme = b.dataset.setTheme; syncAll(); })
+    );
+    document.querySelectorAll("#venueTools .vec-btn").forEach(b =>
+      b.addEventListener("click", () => {
+        state.venue = b.dataset.venue;
+        syncAll();
+        ["sceneFloral", "scenePainted"].forEach(id => document.getElementById(id).classList.remove("is-closeup"));
+      })
+    );
+    document.querySelectorAll("#shapeTools .vec-btn").forEach(b =>
+      b.addEventListener("click", () => { state.shape = b.dataset.shape; syncAll(); })
+    );
+    document.querySelectorAll("#frameTools .vec-btn").forEach(b =>
+      b.addEventListener("click", () => { state.frame = b.dataset.frame; syncAll(); })
+    );
+    document.querySelectorAll("#artTools .vec-btn").forEach(b =>
+      b.addEventListener("click", e => { e.stopPropagation(); state.art = b.dataset.art; syncAll(); })
+    );
+    document.querySelectorAll("#flowerTools .vec-btn").forEach(b =>
+      b.addEventListener("click", () => { state.flower = b.dataset.flower; syncAll(); })
+    );
+    document.querySelectorAll("#placeTools .vec-btn").forEach(b =>
+      b.addEventListener("click", e => { e.stopPropagation(); state.place = b.dataset.place; syncAll(); })
+    );
+
+    document.getElementById("shareUrlBtn").addEventListener("click", async () => {
+      const url = exportConfigUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Share link copied — send to family!");
+      } catch {
+        prompt("Copy your mirror preview link:", url);
+      }
+    });
+
+    document.querySelectorAll("[data-view-card]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.dataset.viewCard;
+        document.querySelectorAll(`[data-view-card="${card}"]`).forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById(card === "floral" ? "rpFloral" : "rpPainted").hidden = btn.dataset.view !== "photo";
+      });
+    });
+
+    function renderRealPhoto(card) {
+      const list = REAL_PHOTOS[card];
+      const idx = state.rpIdx[card];
+      document.getElementById(card === "floral" ? "rpFloralImg" : "rpPaintedImg").src = list[idx].src;
+      document.getElementById(card === "floral" ? "rpFloralLabel" : "rpPaintedLabel").textContent =
+        `${list[idx].label} (${idx + 1}/${list.length})`;
+    }
+    document.querySelectorAll("[data-rp-step]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const card = btn.dataset.rpStep;
+        const list = REAL_PHOTOS[card];
+        state.rpIdx[card] = (state.rpIdx[card] + Number(btn.dataset.dir) + list.length) % list.length;
+        renderRealPhoto(card);
+      });
+    });
+
+    const modal = document.getElementById("customModal");
+    function openModal() {
+      document.getElementById("cEvent").value = state.eventType;
+      document.getElementById("cNames").value = state.names;
+      document.getElementById("cDate").value = state.date;
+      document.getElementById("cExtra").value = state.extra;
+      document.getElementById("cVenue").value = state.venue;
+      document.getElementById("cShape").value = state.shape;
+      document.getElementById("cFlower").value = state.flower;
+      document.getElementById("cPlace").value = state.place;
+      document.getElementById("customWaSend").href = buildWaUrl("floral");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("openCustomize").addEventListener("click", openModal);
+    document.getElementById("editSummaryChip").addEventListener("click", openModal);
+    document.getElementById("closeCustom").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("customForm").addEventListener("input", () => {
+      state.eventType = document.getElementById("cEvent").value;
+      state.names = document.getElementById("cNames").value || "Your Names";
+      state.date = document.getElementById("cDate").value;
+      state.extra = document.getElementById("cExtra").value;
+      state.venue = document.getElementById("cVenue").value;
+      state.shape = document.getElementById("cShape").value;
+      state.flower = document.getElementById("cFlower").value;
+      state.place = document.getElementById("cPlace").value;
+      document.getElementById("customWaSend").href = buildWaUrl("floral");
+    });
+
+    document.getElementById("customForm").addEventListener("submit", e => {
+      e.preventDefault();
+      syncAll();
+      closeModal();
+      ["sceneFloral", "scenePainted"].forEach(id => {
+        document.getElementById(id).classList.add("is-closeup");
+        scheduleSettle(id, 2600);
+      });
+      showToast("Preview updated — share link ready!");
+    });
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in-view"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    syncPainted();
+    renderRealPhoto("floral");
+    renderRealPhoto("painted");
+    syncAll(true);
+  </script>
+</body>
+</html>
