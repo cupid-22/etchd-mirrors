@@ -22,7 +22,7 @@ Complete these 4 account-based steps once your custom domain is linked to Netlif
 - Submit `https://<your-domain>/sitemap.xml` under **Sitemaps**
 - Click **Request Indexing** on the homepage URL
 
-## 3. Instagram Bio & Link (`@etchd.mirrors`)
+## 3. Instagram Bio & Link (`@etchd_mirrors`)
 - **Bio (copy-paste):**
   > Custom Wedding & Event Mirrors ✨
   > Floral Vinyl & Hand-Painted | Ahmedabad & Gujarat
