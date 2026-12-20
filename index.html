@@ -988,7 +988,7 @@
       margin-top: 3px;
     }
 
-    /* Clean initial photo preload — matches painted-04.jpg */
+    /* Clean initial photo preload — matches painted-04.webp */
     .real-photo-stage { position: absolute; inset: 0; z-index: 25; background: #1A1412; }
     .real-photo-stage img { width: 100%; height: 100%; object-fit: cover; }
     .rp-controls {
@@ -1386,7 +1386,7 @@
             </div>
 
             <div class="venue-scene is-closeup" id="sceneFloral" data-venue="gate">
-              <div class="venue-bg" id="vbgFloral" style="background-image:url('assets/venue-gate.jpg');"></div>
+              <div class="venue-bg" id="vbgFloral" style="background-image:url('assets/venue-gate.webp');"></div>
               <div class="venue-shade"></div>
 
               <div class="scene-overlay-top">
@@ -1419,8 +1419,8 @@
 
                   <div class="mirror-frame" id="frameFloral" data-shape="arch" data-frame="minimal">
                     <div class="mirror-glass">
-                      <!-- OPPOSITE-SIDE reflection (reflect-day.jpg, NOT venue-gate.jpg!) -->
-                      <div class="mirror-refl" id="reflFloral" style="background-image:url('assets/reflect-day.jpg');"></div>
+                      <!-- OPPOSITE-SIDE reflection (reflect-day.webp, NOT venue-gate.webp!) -->
+                      <div class="mirror-refl" id="reflFloral" style="background-image:url('assets/reflect-day.webp');"></div>
                       <div class="mirror-optics"></div>
 
                       <div class="glass-text vinyl" id="floralText" data-place="left">
@@ -1455,9 +1455,9 @@
 
                   <!-- Organic shape-matched garlands ON outer frame & grounded floor bed -->
                   <div class="floral-wrap" id="floralWrap" data-place="left">
-                    <img class="f-piece f-left" data-flower-img src="assets/floral-edge.jpg" alt="" />
-                    <img class="f-piece f-right" data-flower-img src="assets/floral-edge.jpg" alt="" />
-                    <img class="f-piece f-bottom" data-flower-img src="assets/floral-edge.jpg" alt="" />
+                    <img class="f-piece f-left" data-flower-img src="assets/floral-edge.webp" alt="" />
+                    <img class="f-piece f-right" data-flower-img src="assets/floral-edge.webp" alt="" />
+                    <img class="f-piece f-bottom" data-flower-img src="assets/floral-edge.webp" alt="" />
                   </div>
                 </div>
               </div>
@@ -1479,7 +1479,7 @@
               </div>
 
               <div class="real-photo-stage" id="rpFloral" hidden>
-                <img id="rpFloralImg" src="assets/floral-01.jpg" alt="Real Floral & Vinyl mirror" />
+                <img id="rpFloralImg" src="assets/floral-01.webp" alt="Real Floral & Vinyl mirror" />
                 <div class="rp-controls">
                   <button class="rp-btn" data-rp-step="floral" data-dir="-1">‹</button>
                   <span id="rpFloralLabel">White Hydrangea (1/3)</span>
@@ -1509,7 +1509,7 @@
             </div>
 
             <div class="venue-scene is-closeup" id="scenePainted" data-venue="gate">
-              <div class="venue-bg" id="vbgPainted" style="background-image:url('assets/venue-gate.jpg');"></div>
+              <div class="venue-bg" id="vbgPainted" style="background-image:url('assets/venue-gate.webp');"></div>
               <div class="venue-shade"></div>
 
               <div class="scene-overlay-top">
@@ -1536,11 +1536,11 @@
 
                   <div class="mirror-frame" id="framePainted" data-shape="arch" data-frame="minimal">
                     <div class="mirror-glass">
-                      <div class="mirror-refl" id="reflPainted" style="background-image:url('assets/reflect-day.jpg');"></div>
+                      <div class="mirror-refl" id="reflPainted" style="background-image:url('assets/reflect-day.webp');"></div>
                       <div class="mirror-optics"></div>
 
                       <!-- Style 1: Royal Lotus & Twin Peacocks Border -->
-                      <img class="painted-art" id="paintedBorderImg" src="assets/painted-border.jpg" alt="" />
+                      <img class="painted-art" id="paintedBorderImg" src="assets/painted-border.webp" alt="" />
 
                       <!-- Style 2: Hand-Painted Temple Gopuram, Hanging Mogra Garlands & Peacock Couple (inspired by uploaded ref) -->
                       <svg class="temple-art" id="templeArtSvg" viewBox="0 0 170 318" preserveAspectRatio="xMidYMid slice" style="display:none;" aria-hidden="true">
@@ -1740,7 +1740,7 @@
               </div>
 
               <div class="real-photo-stage" id="rpPainted" hidden>
-                <img id="rpPaintedImg" src="assets/painted-04.jpg" alt="Real Artisanal Painted mirror" />
+                <img id="rpPaintedImg" src="assets/painted-04.webp" alt="Real Artisanal Painted mirror" />
                 <div class="rp-controls">
                   <button class="rp-btn" data-rp-step="painted" data-dir="-1">‹</button>
                   <span id="rpPaintedLabel">Peacock Courtyard (1/3)</span>
@@ -1931,42 +1931,42 @@
     const VENUES = {
       gate: {
         label: "Hall Gate",
-        bg: "assets/venue-gate.jpg",
-        refl: "assets/reflect-day.jpg"         // Sunlit lobby across from the entrance door
+        bg: "assets/venue-gate.webp",
+        refl: "assets/reflect-day.webp"         // Sunlit lobby across from the entrance door
       },
       stage: {
         label: "Center Stage",
-        bg: "assets/venue-stage.jpg",
-        refl: "assets/reflect-evening.jpg"     // Candlelit seated hall facing the stage
+        bg: "assets/venue-stage.webp",
+        refl: "assets/reflect-evening.webp"     // Candlelit seated hall facing the stage
       },
       lawn: {
         label: "Outdoor Lawn",
-        bg: "assets/venue-lawn.jpg",
-        refl: "assets/reflect-evening.jpg"     // Dusk string lights & opposite garden glow
+        bg: "assets/venue-lawn.webp",
+        refl: "assets/reflect-evening.webp"     // Dusk string lights & opposite garden glow
       },
       evening: {
         label: "Reception",
-        bg: "assets/reflect-evening.jpg",
-        refl: "assets/venue-stage.jpg"         // Draped stage opposite the reception tables
+        bg: "assets/reflect-evening.webp",
+        refl: "assets/venue-stage.webp"         // Draped stage opposite the reception tables
       }
     };
 
     const REAL_PHOTOS = {
       floral: [
-        { src: "assets/floral-01.jpg", label: "White Hydrangea" },
-        { src: "assets/floral-02.jpg", label: "Blush Garden Rose" },
-        { src: "assets/floral-03.jpg", label: "Terracotta & Pampas" }
+        { src: "assets/floral-01.webp", label: "White Hydrangea" },
+        { src: "assets/floral-02.webp", label: "Blush Garden Rose" },
+        { src: "assets/floral-03.webp", label: "Terracotta & Pampas" }
       ],
       painted: [
-        { src: "assets/painted-04.jpg", label: "Temple & Garlands" },
-        { src: "assets/painted-02.jpg", label: "Peacock Courtyard" },
-        { src: "assets/painted-03.jpg", label: "Jasmine Sangeet" }
+        { src: "assets/painted-04.webp", label: "Temple & Garlands" },
+        { src: "assets/painted-02.webp", label: "Peacock Courtyard" },
+        { src: "assets/painted-03.webp", label: "Jasmine Sangeet" }
       ]
     };
 
     const FLOWERS = {
-      hydrangea: { label: "White Hydrangea", src: "assets/floral-edge.jpg" },
-      marigold: { label: "Marigold & Jasmine", src: "assets/marigold-edge.jpg" },
+      hydrangea: { label: "White Hydrangea", src: "assets/floral-edge.webp" },
+      marigold: { label: "Marigold & Jasmine", src: "assets/marigold-edge.webp" },
       none: { label: "No Florals", src: "" }
     };
 
@@ -2097,7 +2097,7 @@
 
     function syncPainted() {
       const el = document.getElementById("paintedBorderImg");
-      loadKeyed("assets/painted-border.jpg", 26, 72, (url, keyed) => {
+      loadKeyed("assets/painted-border.webp", 26, 72, (url, keyed) => {
         el.src = url;
         el.classList.toggle("is-keyed", keyed);
       });
