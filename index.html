@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="utsav">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,10 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
   <style>
     /* =====================================================
-       2 THEMES ONLY: UTSAV & SILVER
+       ETCHD MIRRORS — UTSAV PALETTE
        ===================================================== */
-    :root,
-    [data-theme="utsav"] {
+    :root {
       --bg: #FFF7EC;
       --bg-alt: #F6E6CE;
       --surface: #FFFDF9;
@@ -35,30 +34,6 @@
       --metal-mid: #B68A41;
       --metal-dark: #5A3E14;
       --metal-stroke: #8C6526;
-    }
-
-    [data-theme="silver"] {
-      --bg: #0F1218;
-      --bg-alt: #151A23;
-      --surface: #1A202B;
-      --ink: #F2EEE6;
-      --muted: #9AA5B6;
-      --accent: #C7D4E5;
-      --accent-2: #C8AE78;
-      --accent-ink: #0F1218;
-      --accent-soft: rgba(199, 212, 229, 0.13);
-      --border: rgba(242, 238, 230, 0.14);
-      --hdr-bg: rgba(15, 18, 24, 0.94);
-      --wa: #26A35E;
-      --card-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.65);
-      --footer-bg: #090C11;
-      --footer-ink: #F2EEE6;
-      --footer-muted: #8E9AAF;
-      --ribbon: linear-gradient(90deg, #3D4A5E, #C7D4E5, #C8AE78, #3D4A5E);
-      --metal-hi: #EDF2F8;
-      --metal-mid: #96A3B5;
-      --metal-dark: #3B4452;
-      --metal-stroke: #667385;
     }
 
     /* =====================================================
@@ -515,6 +490,36 @@
       justify-content: center;
     }
     .scene-zoom-btn:hover { background: rgba(18, 12, 10, 0.9); }
+
+    /* Compact per-card Shape icon bar docked bottom-left */
+    .scene-shape-bar {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(18, 12, 10, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .scene-shape-bar .vec-btn {
+      height: 24px;
+      min-width: 24px;
+      padding: 0 6px;
+      color: rgba(255, 248, 238, 0.85);
+    }
+    .scene-shape-bar .vec-btn:hover { background: rgba(255,255,255,0.16); color: #FFF; }
+    .scene-shape-bar .vec-btn.active { background: #FFF7EC; color: #241114; }
+    .scene-shape-bar .vec-btn[data-tip]::after {
+      left: 0;
+      right: auto;
+      transform: translateY(3px);
+    }
+    .scene-shape-bar .vec-btn[data-tip]:hover::after { transform: translateY(0); }
 
     /* Compact placement icons docked neatly at bottom-right away from left flowers */
     .scene-overlay-bar {
@@ -1436,15 +1441,6 @@
       </nav>
 
       <div class="hdr-right">
-        <div class="theme-toggle" role="group" aria-label="Color theme">
-          <button class="theme-btn active" data-set-theme="utsav">
-            <span class="dot" style="background:linear-gradient(135deg,#A61C3C 50%,#D4881C 50%);"></span>Utsav
-          </button>
-          <button class="theme-btn" data-set-theme="silver">
-            <span class="dot" style="background:linear-gradient(135deg,#0F1218 50%,#C7D4E5 50%);"></span>Silver
-          </button>
-        </div>
-
         <button class="icon-btn" id="shareUrlBtn" title="Copy shareable link" aria-label="Share configuration URL">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
         </button>
@@ -1469,24 +1465,9 @@
     </section>
 
     <section class="container" id="mirrors">
-      <!-- Unified single-row customization bar -->
+      <!-- Unified single-row customization bar (Shape moved down to each card!) -->
       <div class="icon-toolbar" role="toolbar" aria-label="Mirror customization bar">
         <div class="toolbar-left">
-          <div class="tool-cluster" id="shapeTools">
-            <span class="tool-lbl">Shape</span>
-            <button class="vec-btn active" data-shape="arch" data-tip="Arch Mirror" aria-label="Arch Mirror">
-              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17V8a6 6 0 0 1 12 0v9H2Z"/></svg>
-            </button>
-            <button class="vec-btn" data-shape="rect" data-tip="Rectangle Mirror" aria-label="Rectangle Mirror">
-              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="1.5" width="12" height="15" rx="1.5"/></svg>
-            </button>
-            <button class="vec-btn" data-shape="oval" data-tip="Oval Mirror" aria-label="Oval Mirror">
-              <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="9" rx="5.5" ry="7.4"/></svg>
-            </button>
-          </div>
-
-          <div class="tool-sep"></div>
-
           <div class="tool-cluster" id="frameTools">
             <span class="tool-lbl">Frame</span>
             <button class="vec-btn active" data-frame="minimal" data-tip="Slim Hairline Frame" aria-label="Minimal Frame">Slim</button>
@@ -1652,6 +1633,19 @@
                     <img class="f-piece f-bottom" data-flower-img src="assets/floral-edge.webp" alt="" />
                   </div>
                 </div>
+              </div>
+
+              <!-- Per-card shape switcher (bottom-left) -->
+              <div class="scene-shape-bar" data-shape-group="floral" aria-label="Floral &amp; Vinyl mirror shape">
+                <button class="vec-btn active" data-card-shape="floral" data-shape="arch" data-tip="Arch" aria-label="Arch">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17V8a6 6 0 0 1 12 0v9H2Z"/></svg>
+                </button>
+                <button class="vec-btn" data-card-shape="floral" data-shape="rect" data-tip="Rectangle" aria-label="Rectangle">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="1.5" width="12" height="15" rx="1.5"/></svg>
+                </button>
+                <button class="vec-btn" data-card-shape="floral" data-shape="oval" data-tip="Oval" aria-label="Oval">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="9" rx="5.5" ry="7.4"/></svg>
+                </button>
               </div>
 
               <!-- Placement icons tucked cleanly bottom-right -->
@@ -1933,6 +1927,19 @@
                 </div>
               </div>
 
+              <!-- Per-card shape switcher (bottom-left) -->
+              <div class="scene-shape-bar" data-shape-group="painted" aria-label="Artisanal Painted mirror shape">
+                <button class="vec-btn active" data-card-shape="painted" data-shape="arch" data-tip="Arch" aria-label="Arch">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17V8a6 6 0 0 1 12 0v9H2Z"/></svg>
+                </button>
+                <button class="vec-btn" data-card-shape="painted" data-shape="rect" data-tip="Rectangle" aria-label="Rectangle">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="1.5" width="12" height="15" rx="1.5"/></svg>
+                </button>
+                <button class="vec-btn" data-card-shape="painted" data-shape="oval" data-tip="Oval" aria-label="Oval">
+                  <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="9" rx="5.5" ry="7.4"/></svg>
+                </button>
+              </div>
+
               <!-- Painting style switch tucked bottom-right symmetrically with Floral card -->
               <div class="scene-overlay-bar" id="artTools" aria-label="Hand-painting style">
                 <button class="vec-btn active" data-art="lotus" data-tip="Art: Lotus &amp; Peacock Border">Lotus</button>
@@ -2186,9 +2193,8 @@
     };
 
     const state = {
-      theme: "utsav",
       venue: "gate",
-      shape: "arch",
+      shapes: { floral: "arch", painted: "arch" },
       frame: "minimal",
       art: "lotus",
       flower: "hydrangea",
@@ -2204,9 +2210,13 @@
 
     (function loadFromUrl() {
       const p = new URLSearchParams(window.location.search);
-      if (p.get("theme") && ["utsav", "silver"].includes(p.get("theme"))) state.theme = p.get("theme");
       if (p.get("venue") && VENUES[p.get("venue")]) state.venue = p.get("venue");
-      if (p.get("shape") && ["arch", "rect", "oval"].includes(p.get("shape"))) state.shape = p.get("shape");
+      if (p.get("shape") && ["arch", "rect", "oval"].includes(p.get("shape"))) {
+        state.shapes.floral = p.get("shape");
+        state.shapes.painted = p.get("shape");
+      }
+      if (p.get("fshape") && ["arch", "rect", "oval"].includes(p.get("fshape"))) state.shapes.floral = p.get("fshape");
+      if (p.get("pshape") && ["arch", "rect", "oval"].includes(p.get("pshape"))) state.shapes.painted = p.get("pshape");
       if (p.get("frame") && ["minimal", "ornate"].includes(p.get("frame"))) state.frame = p.get("frame");
       if (p.get("art") && ["lotus", "temple"].includes(p.get("art"))) state.art = p.get("art");
       if (p.get("flower") && FLOWERS[p.get("flower")]) state.flower = p.get("flower");
@@ -2234,7 +2244,9 @@
 
     function exportConfigUrl(forShare = false, craft = "floral") {
       const p = new URLSearchParams({
-        theme: state.theme, venue: state.venue, shape: state.shape,
+        venue: state.venue,
+        fshape: state.shapes.floral,
+        pshape: state.shapes.painted,
         frame: state.frame, art: state.art,
         flower: state.flower, place: state.place, event: state.eventType,
         names: state.names, date: state.date, extra: state.extra
@@ -2249,13 +2261,14 @@
     function buildWaUrl(craft) {
       const isPainted = craft === "painted";
       const title = isPainted ? "Artisanal Painted (₹9,999 + 10% deposit)" : "Floral & Vinyl (₹7,999 + 10% deposit)";
+      const chosenShape = state.shapes[isPainted ? "painted" : "floral"];
       const artLine = isPainted
         ? `\nArtwork: ${state.art === "temple" ? "Temple & Hanging Garlands" : "Lotus & Twin Peacocks"}`
         : `\nFlowers: ${FLOWERS[state.flower].label}${state.flower !== "none" ? ` (${placeLabel(state.place)})` : ""}`;
       const extraLine = state.extra.trim() ? `\nExtra: ${state.extra.trim()}` : "";
       const msg =
         `Namaste etchd mirrors (Ahmedabad)! I'd like to book early (Gujarat):\n` +
-        `• ${title}\n• ${state.eventType} · ${shapeLabel(state.shape)} (${state.frame === "ornate" ? "Ornate Frame" : "Slim Frame"}) · ${VENUES[state.venue].label}${artLine}\n` +
+        `• ${title}\n• ${state.eventType} · ${shapeLabel(chosenShape)} (${state.frame === "ornate" ? "Ornate Frame" : "Slim Frame"}) · ${VENUES[state.venue].label}${artLine}\n` +
         `• Names: ${state.names}\n• Date: ${state.date || "TBD"}${extraLine}\n• Preview: ${exportConfigUrl(true, craft)}`;
       return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
@@ -2320,21 +2333,20 @@
     }
 
     function syncAll(skipHistory) {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.querySelectorAll("[data-set-theme]").forEach(b =>
-        b.classList.toggle("active", b.dataset.setTheme === state.theme)
-      );
-
       const v = VENUES[state.venue];
-      ["Floral", "Painted"].forEach(k => {
-        document.getElementById(`scene${k}`).setAttribute("data-venue", state.venue);
-        document.getElementById(`vbg${k}`).style.backgroundImage = `url('${v.bg}')`;
-        document.getElementById(`refl${k}`).style.backgroundImage = `url('${v.refl}')`; // OPPOSITE side reflection!
-        document.getElementById(`vtag${k}`).textContent = `${v.label} · ${shapeLabel(state.shape)}${state.frame === "ornate" ? " · Ornate" : ""}`;
-        document.getElementById(`frame${k}`).setAttribute("data-shape", state.shape);
-        document.getElementById(`frame${k}`).setAttribute("data-frame", state.frame);
-        document.getElementById(`asm${k}`).setAttribute("data-shape", state.shape);
-        document.getElementById(`asm${k}`).setAttribute("data-frame", state.frame);
+      [
+        { key: "Floral", craft: "floral" },
+        { key: "Painted", craft: "painted" }
+      ].forEach(({ key, craft }) => {
+        const shp = state.shapes[craft];
+        document.getElementById(`scene${key}`).setAttribute("data-venue", state.venue);
+        document.getElementById(`vbg${key}`).style.backgroundImage = `url('${v.bg}')`;
+        document.getElementById(`refl${key}`).style.backgroundImage = `url('${v.refl}')`; // OPPOSITE side reflection!
+        document.getElementById(`vtag${key}`).textContent = `${v.label} · ${shapeLabel(shp)}${state.frame === "ornate" ? " · Ornate" : ""}`;
+        document.getElementById(`frame${key}`).setAttribute("data-shape", shp);
+        document.getElementById(`frame${key}`).setAttribute("data-frame", state.frame);
+        document.getElementById(`asm${key}`).setAttribute("data-shape", shp);
+        document.getElementById(`asm${key}`).setAttribute("data-frame", state.frame);
       });
 
       // Toggle Artisanal Painted artwork (Lotus Border vs Temple & Garlands)
@@ -2367,7 +2379,9 @@
         `${state.eventType} · ${state.names}${state.date ? ` · ${state.date}` : ""}`;
 
       document.querySelectorAll("#venueTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.venue === state.venue));
-      document.querySelectorAll("#shapeTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.shape === state.shape));
+      document.querySelectorAll("[data-card-shape]").forEach(b => {
+        b.classList.toggle("active", b.dataset.shape === state.shapes[b.dataset.cardShape]);
+      });
       document.querySelectorAll("#frameTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.frame === state.frame));
       document.querySelectorAll("#artTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.art === state.art));
       document.querySelectorAll("#flowerTools .vec-btn").forEach(b => b.classList.toggle("active", b.dataset.flower === state.flower));
@@ -2434,9 +2448,6 @@
       });
     });
 
-    document.querySelectorAll("[data-set-theme]").forEach(b =>
-      b.addEventListener("click", () => { state.theme = b.dataset.setTheme; syncAll(); })
-    );
     document.querySelectorAll("#venueTools .vec-btn").forEach(b =>
       b.addEventListener("click", () => {
         state.venue = b.dataset.venue;
@@ -2444,8 +2455,12 @@
         ["sceneFloral", "scenePainted"].forEach(id => document.getElementById(id).classList.remove("is-closeup"));
       })
     );
-    document.querySelectorAll("#shapeTools .vec-btn").forEach(b =>
-      b.addEventListener("click", () => { state.shape = b.dataset.shape; syncAll(); })
+    document.querySelectorAll("[data-card-shape]").forEach(b =>
+      b.addEventListener("click", e => {
+        e.stopPropagation();
+        state.shapes[b.dataset.cardShape] = b.dataset.shape;
+        syncAll();
+      })
     );
     document.querySelectorAll("#frameTools .vec-btn").forEach(b =>
       b.addEventListener("click", () => { state.frame = b.dataset.frame; syncAll(); })
@@ -2613,7 +2628,9 @@
       state.date = document.getElementById("cDate").value;
       state.extra = document.getElementById("cExtra").value;
       state.venue = document.getElementById("cVenue").value;
-      state.shape = document.getElementById("cShape").value;
+      const modalShape = document.getElementById("cShape").value;
+      state.shapes.floral = modalShape;
+      state.shapes.painted = modalShape;
       state.flower = document.getElementById("cFlower").value;
       state.place = document.getElementById("cPlace").value;
       document.getElementById("customWaSend").href = buildWaUrl("floral");
@@ -2627,7 +2644,7 @@
       document.getElementById("cDate").value = state.date;
       document.getElementById("cExtra").value = state.extra;
       document.getElementById("cVenue").value = state.venue;
-      document.getElementById("cShape").value = state.shape;
+      document.getElementById("cShape").value = state.shapes.floral;
       document.getElementById("cFlower").value = state.flower;
       document.getElementById("cPlace").value = state.place;
       renderFormSuggestions();
